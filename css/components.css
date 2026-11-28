@@ -217,7 +217,7 @@
 }
 .id-status { display: inline-flex; align-items: center; gap: 6px; color: #FB923C; font-weight: 700; }
 .id-callsign {
-  font-size: clamp(66px, 9vw, 50px);
+  font-size: clamp(32px, 9vw, 40px);
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.045em;
@@ -320,7 +320,7 @@
   background-color: #121417;
   color: #F5F5F3;
   border: 1px solid #2B3039;
-  padding: 9px 11px;
+  padding: 11px 20px;
   font-family: var(--font-mono);
   font-size: 10px;
   display: flex;
@@ -348,7 +348,7 @@
   max-width: 132px;
 }
 .id-barcode-bars {
-  height: 22px;
+  height: 60px;
   width: 100%;
   background: repeating-linear-gradient(
     to right,
