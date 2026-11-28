@@ -1,0 +1,594 @@
+{
+  "operator": {
+    "name": "Daniel Satrio Pamungkas",
+    "callsign": "DANI",
+    "division": "KRAY ENTERPRISE",
+    "subCallsign": "DATA_ENG // DB_TECH",
+    "motto": "Vita non semper vacua est.",
+    "serialNo": "0914451425",
+    "nodeAddr": "213.23.68.138",
+    "barcodeSerial": "KRAY BNN 222 415 939 231 011 248 122",
+    "affiliation": "BINUS University @Alam Sutera",
+    "major": "Computer Science (Database Technology)",
+    "gpa": "3.77 / 4.00",
+    "gpaNote": "Semesters 1 to 4 \u2022 BINUS",
+    "status": "OPEN_TO_DE_INTERNSHIP",
+    "email": "satriodaniel03@gmail.com",
+    "github": "https://github.com/ActualDaniBeingTired",
+    "githubHandle": "ActualDaniBeingTired",
+    "linkedin": "https://www.linkedin.com/in/danielspamungkas/",
+    "instagram": "https://instagram.com/danielspamungkas"
+  },
+  "skillsTable": [
+    {
+      "skill": "PostgreSQL & Star Schema",
+      "category": "Data Warehouse",
+      "proficiency": "Advanced",
+      "core": true,
+      "applied_in": "Pharma Sales ETL DW"
+    },
+    {
+      "skill": "Python & Pandas",
+      "category": "ETL Engineering",
+      "proficiency": "Advanced",
+      "core": true,
+      "applied_in": "Pharma & Netflix Pipelines"
+    },
+    {
+      "skill": "Apache Airflow & Docker",
+      "category": "Orchestration",
+      "proficiency": "Intermediate",
+      "core": true,
+      "applied_in": "Containerized DAG Suite"
+    },
+    {
+      "skill": "Apache Spark & PySpark",
+      "category": "Big Data",
+      "proficiency": "Intermediate",
+      "core": true,
+      "applied_in": "Lending Club Risk Clustering"
+    },
+    {
+      "skill": "Power BI & Tableau",
+      "category": "BI Analytics",
+      "proficiency": "Advanced",
+      "core": true,
+      "applied_in": "Executive KPI Dashboards"
+    },
+    {
+      "skill": "Scikit-Learn & SVR",
+      "category": "Machine Learning",
+      "proficiency": "Intermediate",
+      "core": false,
+      "applied_in": "House Price Regression (R2 0.886)"
+    },
+    {
+      "skill": "Unity & C#",
+      "category": "Game Systems",
+      "proficiency": "Intermediate",
+      "core": false,
+      "applied_in": "Suban Gone Rogue (BGDC)"
+    },
+    {
+      "skill": "Roblox Studio & Lua",
+      "category": "3D Modeling",
+      "proficiency": "Advanced",
+      "core": false,
+      "applied_in": "Dani's Gunshop & SCP:F"
+    },
+    {
+      "skill": "HTML5, CSS3, JavaScript",
+      "category": "Web Frontend",
+      "proficiency": "Intermediate",
+      "core": false,
+      "applied_in": "Medical Portal & Kray UI"
+    }
+  ],
+  "pipelineStages": [
+    {
+      "id": 0,
+      "code": "01",
+      "position": "up",
+      "name": "INGESTION",
+      "tools": "Python / CSV & API",
+      "header": "[01_INGESTION_LAYER] :: Raw Extraction & Schema Validation",
+      "summary": "Extracting raw operational logs and streaming catalog feeds (2,106+ daily pharma logs and 8,709+ Netflix records), enforcing strict column types, and quarantining corrupt rows before staging.",
+      "io": {
+        "input": "Raw CSV / JSON Feeds (13 to 14 cols)",
+        "process": "Schema Validation & Null Audit",
+        "output": "Verified Raw Staging Tables"
+      },
+      "bullets": [
+        "Ingested 2,106 daily pharmaceutical records across 8 ATC drug categories with zero dropped dates.",
+        "Audited 8,709 Netflix catalog entries and flagged missing metadata across 6 core fields."
+      ],
+      "snippet": "raw_df = pd.read_csv('pharma_daily.csv', parse_dates=['datum'])\nassert raw_df['datum'].notna().all(), 'Null timestamp detected'"
+    },
+    {
+      "id": 1,
+      "code": "02",
+      "position": "down",
+      "name": "TRANSFORM",
+      "tools": "Pandas / PySpark",
+      "header": "[02_TRANSFORMATION_ENGINE] :: Unpivoting & Feature Engineering",
+      "summary": "Reshaping wide operational tables into normalized long structures, imputing missing values, and scaling analytical features using Pandas and distributed PySpark jobs.",
+      "io": {
+        "input": "Raw Staging DataFrames",
+        "process": "Melt Unpivot, Imputation & Scaling",
+        "output": "Clean Analytical Fact Records"
+      },
+      "bullets": [
+        "Unpivoted 2,106 wide daily rows into 16,848 normalized pharmaceutical sales records.",
+        "Scaled borrower financial features in PySpark to prepare Lending Club loan portfolios for clustering."
+      ],
+      "snippet": "df_long = raw_df.melt(id_vars=['datum'], value_vars=drug_cols,\n                      var_name='atc_code', value_name='sales_volume')"
+    },
+    {
+      "id": 2,
+      "code": "03",
+      "position": "up",
+      "name": "ORCHESTRATE",
+      "tools": "Airflow / Docker",
+      "header": "[03_ORCHESTRATION_CORE] :: Containerized DAG Scheduling",
+      "summary": "Automating multi-step ETL workflows with Apache Airflow inside Docker containers, complete with task retries and post-load row-count assertions.",
+      "io": {
+        "input": "Transformed Batch Partitions",
+        "process": "Airflow DAG Dependencies + Docker",
+        "output": "Idempotent Warehouse Commits"
+      },
+      "bullets": [
+        "Containerized PostgreSQL and Apache Airflow via Docker Compose for repeatable deployments.",
+        "Added automated post-load checks verifying 16,848 fact rows, 2,106 dates, and 8 drug categories."
+      ],
+      "snippet": "extract_task >> transform_task >> load_postgres_dw >> verify_row_counts"
+    },
+    {
+      "id": 3,
+      "code": "04",
+      "position": "down",
+      "name": "WAREHOUSE",
+      "tools": "PostgreSQL Star",
+      "header": "[04_DIMENSIONAL_WAREHOUSE] :: PostgreSQL Star Schema",
+      "summary": "Structuring clean staging tables into surrogate-keyed Fact and Dimension tables (fact_sales joined to dim_date and dim_drug_category) for fast analytical queries.",
+      "io": {
+        "input": "Validated Analytical Records",
+        "process": "Surrogate Keys & Star Modeling",
+        "output": "OLAP-Ready Fact & Dimension Tables"
+      },
+      "bullets": [
+        "Modeled surrogate-keyed dimensions (dim_date, dim_drug_category) connected to fact_sales.",
+        "Indexed foreign keys and daily rollup views so BI queries return in milliseconds."
+      ],
+      "snippet": "SELECT d.year, c.category_name, SUM(f.sales_volume)\nFROM fact_sales f JOIN dim_date d USING (date_key)\nJOIN dim_drug_category c USING (drug_key) GROUP BY 1, 2;"
+    },
+    {
+      "id": 4,
+      "code": "05",
+      "position": "up",
+      "name": "SERVE & ML",
+      "tools": "Power BI / ML",
+      "header": "[05_ANALYTICS_&_ML_SERVING] :: Executive BI & Predictive Models",
+      "summary": "Connecting warehouse views to Power BI and Tableau dashboards while training K-Means risk clusters and tuned SVR regression models (R2 = 0.886).",
+      "io": {
+        "input": "Star Schema Views & Feature Vectors",
+        "process": "DAX KPIs / PySpark K-Means / SVR",
+        "output": "Live Dashboards & Risk Segments"
+      },
+      "bullets": [
+        "Built executive Power BI and Tableau dashboards tracking 127.60K pharma sales and 4,653 workforce records.",
+        "Achieved R2 = 0.886 with tuned SVR regression and segmented Lending Club borrowers via PySpark K-Means."
+      ],
+      "snippet": "svr = SVR(kernel='rbf', C=10, gamma='scale').fit(X_train, y_train)\n# Test Metrics -> R2: 0.886 | RMSE: 0.146 | MAE: 0.097"
+    }
+  ],
+  "projects": [
+    {
+      "id": "01",
+      "domain": "DATA_ENG",
+      "domainLabel": "DATA ENGINEERING",
+      "period": "SEP 2026 - OCT 2026",
+      "title": "Pharmaceutical Sales Analytics & ETL Warehouse",
+      "image": "./assets/projects/01-pharma-etl.png",
+      "summary": "Containerized ETL pipeline transforming 2,106 daily pharmaceutical records into a 16,848-row PostgreSQL star-schema warehouse.",
+      "metrics": [
+        "16,848 Fact Rows",
+        "Airflow + Docker",
+        "127.60K Sales KPI"
+      ],
+      "stack": [
+        "Python",
+        "Pandas",
+        "PostgreSQL",
+        "Apache Airflow",
+        "Docker",
+        "Power BI"
+      ],
+      "details": [
+        "Built a Python ETL pipeline with Pandas to unpivot and clean 2,106 daily records across 8 pharmaceutical drug categories and 13 source columns into 16,848 analytical rows.",
+        "Designed a PostgreSQL star-schema data warehouse with staging, fact_sales, dim_date, and dim_drug_category tables.",
+        "Orchestrated automated DAG workflows using Apache Airflow and Docker with verified row-count checks.",
+        "Created an executive Power BI dashboard with 4 KPI cards and 5 charts tracking 127.60K total sales and 7.57 average sales across annual, monthly, and weekday trends."
+      ],
+      "schema": {
+        "fact": {
+          "name": "fact_sales (16,848 rows)",
+          "cols": [
+            "sale_id (PK)",
+            "date_key (FK)",
+            "drug_key (FK)",
+            "sales_volume",
+            "daily_avg"
+          ]
+        },
+        "dims": [
+          {
+            "name": "dim_date (2,106 rows)",
+            "cols": [
+              "date_key (PK)",
+              "full_date",
+              "year",
+              "month",
+              "weekday"
+            ]
+          },
+          {
+            "name": "dim_drug_category (8 rows)",
+            "cols": [
+              "drug_key (PK)",
+              "atc_code",
+              "category_name"
+            ]
+          }
+        ]
+      },
+      "sqlSample": "-- Star Schema Analytical Aggregation\nSELECT d.year, c.category_name, SUM(f.sales_volume) AS total_sales\nFROM fact_sales f\nJOIN dim_date d ON f.date_key = d.date_key\nJOIN dim_drug_category c ON f.drug_key = c.drug_key\nGROUP BY d.year, c.category_name\nORDER BY total_sales DESC;",
+      "links": []
+    },
+    {
+      "id": "02",
+      "domain": "DATA_ENG",
+      "domainLabel": "DATA ENGINEERING",
+      "period": "FEB 2026 - JUN 2026",
+      "title": "Netflix Catalog ETL Pipeline & Star Schema EDA",
+      "image": "./assets/projects/02-netflix-etl.png",
+      "summary": "Automated Python and Pandas cleansing pipeline for 8,709 streaming records feeding a dimensional model and 5-view Tableau dashboard.",
+      "metrics": [
+        "8,709 Records Cleaned",
+        "6 Null Columns Fixed",
+        "5 Tableau Views"
+      ],
+      "stack": [
+        "Python",
+        "Pandas",
+        "Star Schema",
+        "Google Colab",
+        "Tableau"
+      ],
+      "details": [
+        "Developed a Python and Pandas ETL pipeline to clean and validate 8,709 Netflix catalog records across 14 columns.",
+        "Resolved missing values and schema inconsistencies across 6 attributes to produce clean analytical datasets.",
+        "Modeled a star-schema structure and built an interactive Tableau dashboard covering content types, annual growth, genre breakdown, ratings, and production countries."
+      ],
+      "schema": {
+        "fact": {
+          "name": "fact_titles (8,709 rows)",
+          "cols": [
+            "show_id (PK)",
+            "type_key (FK)",
+            "country_key (FK)",
+            "release_year",
+            "duration_val"
+          ]
+        },
+        "dims": [
+          {
+            "name": "dim_genre",
+            "cols": [
+              "genre_key (PK)",
+              "listed_in"
+            ]
+          },
+          {
+            "name": "dim_geography",
+            "cols": [
+              "country_key (PK)",
+              "country_name"
+            ]
+          }
+        ]
+      },
+      "sqlSample": "-- Content Distribution by Country & Release Year\nSELECT g.country_name, f.release_year, COUNT(f.show_id) AS catalog_count\nFROM fact_titles f\nJOIN dim_geography g ON f.country_key = g.country_key\nGROUP BY g.country_name, f.release_year\nORDER BY catalog_count DESC;",
+      "links": []
+    },
+    {
+      "id": "03",
+      "domain": "DATA_ENG",
+      "domainLabel": "BIG DATA ANALYST",
+      "period": "FEB 2026 - JUN 2026",
+      "title": "Lending Club P2P Loan Risk Segmentation",
+      "image": "./assets/projects/03-lending-club.png",
+      "summary": "Distributed Big Data borrower risk clustering using Apache Spark, PySpark, PCA dimensionality reduction, and K-Means models.",
+      "metrics": [
+        "Apache Spark / PySpark",
+        "PCA + K-Means",
+        "Silhouette Validated"
+      ],
+      "stack": [
+        "Apache Spark",
+        "PySpark",
+        "PCA",
+        "K-Means",
+        "Big Data"
+      ],
+      "details": [
+        "Processed large-scale Lending Club loan portfolio records using Apache Spark and PySpark.",
+        "Ran distributed data cleaning, feature engineering, and feature scaling to evaluate borrower repayment behavior.",
+        "Applied PCA, Euclidean Distance, K-Means, and Hierarchical Clustering validated with silhouette scores to separate high-risk and low-risk borrower groups."
+      ],
+      "schema": null,
+      "sqlSample": null,
+      "links": []
+    },
+    {
+      "id": "04",
+      "domain": "DATA_ENG",
+      "domainLabel": "DATA ANALYST",
+      "period": "FEB 2026 - JUN 2026",
+      "title": "Employee Workforce Data Visualization",
+      "image": "./assets/projects/04-employee-viz.png",
+      "summary": "Interactive Tableau Public dashboard exploring demographic and retention patterns across 4,653 employee records.",
+      "metrics": [
+        "4,653 Records",
+        "8 Core Features",
+        "Live Tableau Public"
+      ],
+      "stack": [
+        "Tableau",
+        "Data Modeling",
+        "Visual Analytics"
+      ],
+      "details": [
+        "Structured and visualized a 4,653-record workforce dataset across 8 attributes to support HR and operational reporting.",
+        "Designed clear visual hierarchy and interactive filters so stakeholders can drill down into workforce distributions."
+      ],
+      "schema": null,
+      "sqlSample": null,
+      "links": [
+        {
+          "label": "OPEN_TABLEAU_DASHBOARD \u2197",
+          "url": "https://public.tableau.com/app/profile/maria.linggar4984/viz/Tableau_DataVisualization_Kelompok8/EmployeeDashboard"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "domain": "ML_RESEARCH",
+      "domainLabel": "ML RESEARCHER",
+      "period": "FEB 2026 - JUL 2026",
+      "title": "House Price Prediction & Hyperparameter Tuning",
+      "image": "./assets/projects/05-house-price-ml.png",
+      "summary": "Benchmark study comparing 5 regression algorithms with feature engineering and cross-validation, reaching R2 = 0.886 with tuned SVR.",
+      "metrics": [
+        "R2 = 0.886",
+        "RMSE = 0.146",
+        "MAE = 0.097"
+      ],
+      "stack": [
+        "Python",
+        "Scikit-Learn",
+        "SVR",
+        "Random Forest",
+        "Feature Engineering"
+      ],
+      "details": [
+        "Evaluated five regression models: Linear Regression, K-Nearest Neighbors, Support Vector Regression (SVR), Decision Tree, and Random Forest.",
+        "Engineered predictive features, ran k-fold cross-validation, and tuned model hyperparameters.",
+        "Tuned SVR delivered the best test performance with R2 = 0.886, RMSE = 0.146, and MAE = 0.097."
+      ],
+      "schema": null,
+      "sqlSample": null,
+      "links": []
+    },
+    {
+      "id": "06",
+      "domain": "3D_SIM",
+      "domainLabel": "GAME PROGRAMMER",
+      "period": "DEC 2025 - JUN 2026",
+      "title": "Suban Gone Rogue (Unity Action Game)",
+      "image": "./assets/projects/06-suban-rogue.png",
+      "summary": "2D top-down action shooter built in Unity with an 8-person BGDC Talent Group team, featuring custom player physics, ballistics, and enemy AI.",
+      "metrics": [
+        "Unity C#",
+        "8-Person Team",
+        "Core Combat & AI"
+      ],
+      "stack": [
+        "Unity",
+        "C#",
+        "State Machines",
+        "Game Systems"
+      ],
+      "details": [
+        "Developed inside BINUS Game Development Club (BGDC) Talent Group Batch 10 with an 8-member production team.",
+        "Programmed core gameplay systems including player movement physics, gun and projectile ballistics, inventory management, enemy AI state machines, HUD, and full game-loop transitions."
+      ],
+      "schema": null,
+      "sqlSample": null,
+      "links": []
+    },
+    {
+      "id": "07",
+      "domain": "3D_SIM",
+      "domainLabel": "3D MODELLER & DEV",
+      "period": "ONGOING",
+      "title": "Roblox Studio 3D Modeling & Hard-Surface Assets",
+      "image": "./assets/projects/07-roblox-3d.png",
+      "summary": "Hard-surface 3D weapon modeling, animation, and Lua scripting across Dani's Gunshop, Sinking Ship Simulator, and Roblox SCP:F.",
+      "metrics": [
+        "3D Hard-Surface",
+        "Animation & Lua",
+        "Multi-Studio Credits"
+      ],
+      "stack": [
+        "Roblox Studio",
+        "3D Modeling",
+        "Animation",
+        "Lua Scripting"
+      ],
+      "details": [
+        "Created detailed hard-surface 3D firearm models, reload animations, and interactive weapon mechanics in Roblox Studio.",
+        "Contributed to external studios including Tor Studio (Sinking Ship Simulator), 3D Gunmaker commissions, and Animator for Flaxbread's Roblox SCP:F."
+      ],
+      "schema": null,
+      "sqlSample": null,
+      "links": [
+        {
+          "label": "LAUNCH_DANIS_GUNSHOP_ROBLOX \u2197",
+          "url": "https://www.roblox.com/games/13982641360/Danis-Gunshop"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "domain": "WEB_UI",
+      "domainLabel": "WEB DEVELOPER",
+      "period": "FEB 2026 - JUN 2026",
+      "title": "Medical Portal Job-Seeker Platform",
+      "image": "./assets/projects/08-medical-portal.png",
+      "summary": "Healthcare recruitment web platform featuring multi-criteria filtering, candidate authentication, saved jobs, and application tracking.",
+      "metrics": [
+        "HTML / CSS / JS",
+        "Figma Prototype",
+        "Full User Flow"
+      ],
+      "stack": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "details": [
+        "Built a healthcare job portal letting medical candidates search and filter openings by specialty and location.",
+        "Implemented registration and login flows, candidate profile management, saved job bookmarks, and application submission tracking."
+      ],
+      "schema": null,
+      "sqlSample": null,
+      "links": [
+        {
+          "label": "GITHUB_REPOSITORY \u2197",
+          "url": "https://github.com/ActualDaniBeingTired/MP_Job_Seeker"
+        },
+        {
+          "label": "FIGMA_PROTOTYPE \u2197",
+          "url": "https://www.figma.com/proto/ZnxbsiII6Io5gxpfNdxuMR/Medical-Portal-Job-Seeker?node-id=1-22&starting-point-node-id=1%3A22"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "domain": "WEB_UI",
+      "domainLabel": "UI/UX DEVELOPER",
+      "period": "FEB 2025 - MAY 2025",
+      "title": "V-Phone E-Commerce Prototype",
+      "image": "./assets/projects/09-vphone-ui.png",
+      "summary": "Interactive Human-Computer Interaction storefront prototype for a fictional smartphone and gaming hardware retailer.",
+      "metrics": [
+        "BINUS HCI Project",
+        "Interactive Flows",
+        "Figma + Web"
+      ],
+      "stack": [
+        "Figma",
+        "UI/UX Design",
+        "HCI",
+        "Prototyping"
+      ],
+      "details": [
+        "Designed end-to-end e-commerce user flows for browsing flagship phones and gaming hardware, account sign-in, and checkout.",
+        "Built high-fidelity interactive wireframes and reusable component systems in Figma."
+      ],
+      "schema": null,
+      "sqlSample": null,
+      "links": [
+        {
+          "label": "FIGMA_PROTOTYPE \u2197",
+          "url": "https://www.figma.com/proto/9vPLQjmimDe8ugBTFp79Rj/V-Phone-Project?node-id=9-440"
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "period": "AUG 2024 - PRESENT // ALAM SUTERA",
+      "institution": "BINUS University",
+      "program": "B.Sc. Computer Science (Database Technology)",
+      "highlight": true,
+      "notes": "Maintained a 3.77 / 4.00 GPA across Semesters 1 to 4. Focused on relational database architecture, dimensional warehousing, ETL pipelines, big data analytics, and software engineering."
+    },
+    {
+      "period": "JUL 2021 - MAY 2024 // BSD",
+      "institution": "SMA Santa Ursula BSD",
+      "program": "Mathematics & Natural Sciences (MIPA)",
+      "highlight": false,
+      "notes": "Built strong quantitative, mathematical, and analytical problem-solving foundations."
+    }
+  ],
+  "experience": [
+    {
+      "period": "DEC 2025 - PRESENT // ORGANIZATION",
+      "organization": "BINUS Game Development Club (BGDC)",
+      "role": "Community Development & Event Operations",
+      "highlight": true,
+      "notes": "Led community engagement initiatives, served as Person-in-Charge (PIC) for BINUS @Alam Sutera Expo, and acted as Event Organizer & Gamemaster for Sekolah Binar workshops and welcoming events."
+    },
+    {
+      "period": "DEC 2025 - JUN 2026 // GAME DEV",
+      "organization": "BGDC Talent Group Batch 10",
+      "role": "Game Programmer (Unity / C#)",
+      "highlight": false,
+      "notes": "Collaborated in an 8-person team to engineer 'Suban Gone Rogue', implementing player physics, projectile systems, enemy AI state machines, and game-loop flow."
+    },
+    {
+      "period": "DEC 2025 - PRESENT // CLIENT ADVISORY",
+      "organization": "MSIG Life",
+      "role": "Insurance Agent (FC Level)",
+      "highlight": false,
+      "notes": "Consult directly with clients to assess financial protection needs, strengthening stakeholder communication, requirement gathering, and clear presentation skills."
+    }
+  ],
+  "sqlExperience": [
+    {
+      "period": "DEC 2025 - PRESENT",
+      "organization": "BINUS Game Development Club (BGDC)",
+      "role": "Community Development Leader for Team D"
+    },
+    {
+      "period": "AUG 2026 - SEP 2026",
+      "organization": "BINUS Game Development Club (BGDC)",
+      "role": "Event Organizer, Gamemaster & Contact Person (Welcoming Party)"
+    },
+    {
+      "period": "JUN 2026 - SEP 2026",
+      "organization": "BINUS Game Development Club (BGDC)",
+      "role": "Event Organizer, PIC Batch 1 & Booth Keeper Batch 3 (BINUS Expo)"
+    },
+    {
+      "period": "MAR 2026 - JUN 2026",
+      "organization": "BINUS Game Development Club (BGDC)",
+      "role": "Event Organizer & Gamemaster (Sekolah Binar Workshop)"
+    },
+    {
+      "period": "DEC 2025 - JUN 2026",
+      "organization": "BINUS Game Development Club (BGDC)",
+      "role": "Game Programmer (Talent Group Batch 10 - Suban Gone Rogue)"
+    },
+    {
+      "period": "DEC 2025 - PRESENT",
+      "organization": "MSIG Life",
+      "role": "Insurance Agent (FC Level)"
+    },
+    {
+      "modelPath": "./assets/models/models.glb"
+    }
+  ]
+}

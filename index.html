@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRAY INDUSTRIES // Daniel Satrio Pamungkas — Data Engineering Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+  <meta name="robots" content="index, follow, noimageindex" />
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <!-- Hidden YouTube Audio Host (BGM V3: X49VcavxZuE) -->
+  <div id="ytBgmPlayer" style="position:fixed; width:1px; height:1px; opacity:0; pointer-events:none; overflow:hidden;" aria-hidden="true"></div>
+
+  <!-- Left-to-Right Ship + Sonar-Ping Boot-Up Screen -->
+  <div id="bootOverlay" class="boot-overlay" role="dialog" aria-modal="true" aria-label="System Initialization">
+    <div class="boot-aircraft-lane" aria-hidden="true">
+      <div class="boot-sonar-ping"></div>
+      <div class="boot-aircraft-rig">
+        <svg viewBox="0 0 84 44" width="84" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon class="aircraft-afterburner" points="2,22 18,16 18,28" fill="#FB923C" />
+          <polygon points="16,22 30,9 66,17 82,22 66,27 30,35" fill="#F97316" />
+          <polygon points="32,16 56,19 56,25 32,28" fill="#121417" />
+          <line x1="22" y1="6" x2="46" y2="12" stroke="#F97316" stroke-width="2" />
+          <line x1="22" y1="38" x2="46" y2="32" stroke="#F97316" stroke-width="2" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="boot-terminal crosshair-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:11px;">
+        <span class="accent-text font-bold">KRAY_INDUSTRIES // BOOT_SEQ</span>
+        <span style="opacity:0.65;">ARIUS_NODE_08</span>
+      </div>
+      <h2 class="font-display" style="margin:12px 0 4px 0; font-size:1.35rem; font-weight:700;">
+        OPERATOR TERMINAL INITIALIZATION
+      </h2>
+      <div class="font-mono" style="font-size:11px; opacity:0.7;">
+        "Vita non semper vacua est." — Data Engineering &amp; Warehouse Telemetry
+      </div>
+
+      <div class="boot-progress-track">
+        <div id="bootProgressBar" class="boot-progress-fill"></div>
+      </div>
+
+      <div id="bootLogText" class="font-mono" style="font-size:11px; min-height:18px; opacity:0.85;">
+        [00/04] STANDBY // AWAITING KERNEL HANDSHAKE...
+      </div>
+
+      <div style="margin-top:20px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <span class="font-mono" style="font-size:10px; opacity:0.55;">PRESS [ENTER] OR CLICK TO MOUNT</span>
+        <button id="bootEnterBtn" type="button" class="btn-primary font-mono font-bold" style="padding:10px 16px; font-size:11px;">
+          [ INITIALIZING... ]
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Tactical Header + Lanyard Telemetry Ticker -->
+  <header class="site-header">
+    <div class="container-xl header-inner">
+      <a href="#top" class="brand-link">
+        <div class="brand-badge font-mono font-bold accent-text">KE</div>
+        <div>
+          <div class="font-display font-bold" style="font-size:0.95rem; letter-spacing:0.03em;">
+            KRAY INDUSTRIES <span class="accent-text font-mono" style="font-size:11px;">// DE_NODE</span>
+          </div>
+          <div class="font-mono" style="font-size:10px; opacity:0.65;">VITA NON SEMPER VACUA EST.</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Sections">
+        <a href="#dossier" class="nav-link">01.DOSSIER</a>
+        <a href="#pipeline" class="nav-link">02.PIPELINE</a>
+        <a href="#sql-workbench" class="nav-link">03.SQL_CONSOLE</a>
+        <a href="#projects" class="nav-link">04.DEPLOYMENTS</a>
+        <a href="#audit-log" class="nav-link">05.AUDIT_LOG</a>
+        <a href="#transmission" class="nav-link">06.TRANSMIT</a>
+      </nav>
+
+      <div class="header-controls">
+        <button id="bgmToggle" type="button" class="filter-btn" title="Toggle Ambient BGM">
+          <span>BGM:</span>
+          <strong id="bgmLabel" class="accent-text">ON</strong>
+        </button>
+        <button id="sfxToggle" type="button" class="filter-btn" title="Toggle UI Telemetry SFX">
+          <span>SFX:</span>
+          <strong id="sfxLabel" class="accent-text">ON</strong>
+        </button>
+        <button id="themeToggle" type="button" class="filter-btn" title="Switch Light / Dark Surface">
+          <span class="beacon-dot"></span>
+          <span id="modeLabel">KRAY_LIGHT</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="lanyard-ticker" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="lanyard-item"><span class="accent-text">●</span> OPERATOR: DANIEL SATRIO PAMUNGKAS</span>
+        <span class="lanyard-item">PROTOCOL: KRAY ENTERPRISE</span>
+        <span class="lanyard-item">MOTTO: "VITA NON SEMPER VACUA EST."</span>
+        <span class="lanyard-item">STACK: POSTGRESQL • PYTHON • AIRFLOW • DOCKER • PYSPARK • THREE.JS</span>
+        <span class="lanyard-item">GPA: 3.77 / 4.00 // BINUS UNIVERSITY @ALAM SUTERA</span>
+        <span class="lanyard-item">STATUS: OPEN_TO_DATA_ENGINEERING_INTERNSHIP</span>
+        <span class="lanyard-item"><span class="accent-text">●</span> OPERATOR: DANIEL SATRIO PAMUNGKAS</span>
+        <span class="lanyard-item">PROTOCOL: KRAY ENTERPRISE</span>
+        <span class="lanyard-item">MOTTO: "VITA NON SEMPER VACUA EST."</span>
+        <span class="lanyard-item">STACK: POSTGRESQL • PYTHON • AIRFLOW • DOCKER • PYSPARK • THREE.JS</span>
+        <span class="lanyard-item">GPA: 3.77 / 4.00 // BINUS UNIVERSITY @ALAM SUTERA</span>
+        <span class="lanyard-item">STATUS: OPEN_TO_DATA_ENGINEERING_INTERNSHIP</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="top" class="container-xl main-content">
+    <!-- 01 // Operator Hero Dossier + Full-Height Flippable ID Card -->
+    <section id="dossier" class="hero-dossier-grid scroll-reveal">
+      <!-- Left Column: Identity, Metrics & WebGL 3D OLAP / CAD Viewport -->
+      <div class="hero-left-stack">
+        <div class="surface-card crosshair-box" style="padding:24px;">
+          <div class="hero-top-bar">
+            <div class="font-mono" style="font-size:11px; display:flex; align-items:center; gap:8px;">
+              <span class="beacon-dot"></span>
+              <span class="accent-text font-bold">01 // OPERATOR_DOSSIER</span>
+              <span style="opacity:0.55;">[SERIAL: 0914451425]</span>
+            </div>
+            <div class="hero-actions">
+              <button id="copyEmailBtn" type="button" class="filter-btn">
+                <span>satriodaniel03@gmail.com</span>
+                <span id="copyStatus" class="accent-text font-bold">[COPY]</span>
+              </button>
+              <a href="https://www.linkedin.com/in/danielspamungkas/" target="_blank" rel="noopener noreferrer" class="filter-btn">
+                LINKEDIN ↗
+              </a>
+              <a href="https://github.com/ActualDaniBeingTired" target="_blank" rel="noopener noreferrer" class="filter-btn">
+                GITHUB ↗
+              </a>
+            </div>
+          </div>
+
+          <h1 class="hero-name-single">
+            <span class="hero-underline">Daniel Satrio Pamungkas</span>
+          </h1>
+          <p style="margin:0; font-size:0.92rem; line-height:1.6; opacity:0.84;">
+            Computer Science (Database Technology) undergraduate at <strong>BINUS University @Alam Sutera</strong> architecting containerized ETL pipelines, dimensional PostgreSQL star-schema data warehouses, and analytical BI/ML systems.
+          </p>
+
+          <div class="readout-box spec-grid" style="margin-top:18px;">
+            <div>
+              <div class="font-mono" style="font-size:10px; opacity:0.6;">PRIMARY_TRACK</div>
+              <div class="font-display font-bold" style="font-size:0.95rem; margin-top:2px;">Data Engineering &amp; ETL</div>
+              <div class="font-mono accent-text" style="font-size:10px; margin-top:2px;">Airflow • Docker • PostgreSQL</div>
+            </div>
+            <div>
+              <div class="font-mono" style="font-size:10px; opacity:0.6;">ACADEMIC_STANDING</div>
+              <div class="font-display font-bold" style="font-size:0.95rem; margin-top:2px;">GPA 3.77 / 4.00</div>
+              <div class="font-mono" style="font-size:10px; opacity:0.65; margin-top:2px;">Semesters 1–4 • Database Tech</div>
+            </div>
+            <div>
+              <div class="font-mono" style="font-size:10px; opacity:0.6;">SECONDARY_DISCIPLINE</div>
+              <div class="font-display font-bold" style="font-size:0.95rem; margin-top:2px;">3D Modelling</div>
+              <div class="font-mono" style="font-size:10px; opacity:0.65; margin-top:2px;">Roblox Studio • Unity C#</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Three.js WebGL OLAP Cube / Future .GLB CAD Viewport -->
+        <div id="webglOlapViewport" class="webgl-telemetry-box">
+          <div class="webgl-hud-overlay">
+            <span id="webglModelStatus" class="accent-text font-bold">SCHEMA: FACT_WAREHOUSE // 6_DIMENSIONS_ACTIVE</span>
+            <span>WEBGL_2.0 // THREE.JS</span>
+          </div>
+          <div class="webgl-zoom" role="group" aria-label="Zoom controls">
+            <button type="button" id="webglZoomIn" class="webgl-zoom-btn" aria-label="Zoom in">+</button>
+            <button type="button" id="webglZoomOut" class="webgl-zoom-btn" aria-label="Zoom out">−</button>
+            <button type="button" id="webglZoomReset" class="webgl-zoom-btn webgl-zoom-reset" aria-label="Reset view">⟲</button>
+          </div>
+          <div class="webgl-hud-bottom">
+            <span>DRAG TO ORBIT 360° // CV-90 HOLOGRAM</span>
+            <span>SLOT: ./ASSETS/MODELS/ [READY]</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Full-Height V4 Operator Card with 180° Flip to B&W Portrait -->
+      <aside class="id-card-perspective" aria-label="Operator Identification Card">
+        <div id="operatorIdCard" class="id-card-shell" role="group" aria-label="Operator ID card. Use the buttons to flip it.">
+          <div class="id-card-flipper">
+
+            <!-- FRONT -->
+            <div class="id-card-face id-card-front">
+              <div data-sheen id="operatorIdSheen" class="id-card-sheen"></div>
+
+              <header class="id-hero">
+                <div class="id-lanyard-slot" aria-hidden="true"></div>
+                <div class="id-hero-top font-mono">
+                  <span>KRAY INDUSTRIES // ID_PASS</span>
+                  <span class="id-status"><span class="beacon-dot"></span>ACTIVE</span>
+                </div>
+                <div class="id-callsign font-display" aria-label="Callsign Dani">DaniBeingTired</div>
+                <div class="id-hero-sub font-mono">DATA ENGINEERING // DATABASE TECHNOLOGY</div>
+              </header>
+
+              <div class="id-card-body">
+                <div>
+                  <div class="id-name font-display">DaniDecker | Distarch</div>
+                  <div class="font-mono id-node">NODE 213.23.68.138</div>
+                </div>
+
+                <dl class="id-spec font-mono">
+                  <div><dt>Affiliation</dt><dd>BINUS @Alam Sutera</dd></div>
+                  <div><dt>Cumulative GPA</dt><dd class="accent-text">3.77 / 4.00</dd></div>
+                  <div><dt>Organization</dt><dd>BGDC CommDev PIC</dd></div>
+                  <div><dt>Availability</dt><dd>DE Internship</dd></div>
+                </dl>
+
+                <!-- Live GitHub Repository Telemetry Feed -->
+                <div id="githubLiveBar" class="id-github-module">
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <span class="beacon-dot"></span>
+                    <span class="accent-text font-bold">SYNCING GITHUB // @ActualDaniBeingTired...</span>
+                  </div>
+                </div>
+
+                <div class="id-foot">
+                  <div class="id-barcode-bars" aria-hidden="true"></div>
+                  <div class="id-foot-meta font-mono">
+                    <span>KRAY BNN 222 415 939 231</span>
+                    <span>"DEUM TIME, NIHIL ALIUD."</span>
+                  </div>
+                  <button id="flipOperatorCardBtn" data-flip-btn type="button" class="btn-primary font-mono font-bold id-flip-btn">
+                    <span>View portrait</span>
+                    <span aria-hidden="true">↻ 180°</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- BACK -->
+            <div class="id-card-face id-card-back">
+              <div data-sheen class="id-card-sheen"></div>
+
+              <div class="id-portrait-stage">
+                <img src="./assets/image/Operator.png" alt="Daniel Satrio Pamungkas, monochrome portrait" />
+                <span class="id-crop id-crop-tl" aria-hidden="true"></span>
+                <span class="id-crop id-crop-tr" aria-hidden="true"></span>
+                <span class="id-crop id-crop-bl" aria-hidden="true"></span>
+                <span class="id-crop id-crop-br" aria-hidden="true"></span>
+                <div class="id-portrait-top font-mono">
+                  <span>BIOMETRIC ARCHIVE</span>
+                  <span class="accent-text font-bold">CLEARANCE LV.04</span>
+                </div>
+              </div>
+
+              <div class="id-portrait-caption">
+                <div>
+                  <div class="id-name font-display" style="color:#F5F5F3;">Daniel S. Pamungkas</div>
+                  <div class="font-mono id-node" style="color:rgba(245,245,243,.6);">"DEUM TIME, NIHIL ALIUD."</div>
+                </div>
+                <button data-flip-btn type="button" class="btn-primary font-mono font-bold id-flip-btn">
+                  <span>↺ Back to ID pass</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 02 // Interactive ETL & Data Warehouse Architecture Pipeline -->
+    <section id="pipeline" class="surface-card crosshair-box pipeline-section-card scroll-reveal">
+      <div class="section-header-bar">
+        <div>
+          <div class="font-mono accent-text font-bold" style="font-size:11px;">02 // ETL_ORCHESTRATION_TOPOLOGY</div>
+          <h2 class="font-display" style="margin:4px 0 0 0; font-size:1.5rem; font-weight:700;">
+            Interactive Data Engineering Pipeline
+          </h2>
+        </div>
+        <button id="simulateRunBtn" type="button" class="btn-primary font-mono font-bold" style="padding:10px 16px; font-size:11px;">
+          [ ▶ EXECUTE BATCH TRACE ]
+        </button>
+      </div>
+
+      <div id="zigzagPipelineCanvas" class="zigzag-stage-arena" aria-label="Interactive ETL Pipeline Nodes"></div>
+      <div id="stageReadout" class="readout-box" style="padding:20px;"></div>
+    </section>
+
+    <!-- 03 // Live Client-Side SQL Query Workbench -->
+    <section id="sql-workbench" class="sql-workbench-card scroll-reveal">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div>
+          <div class="font-mono accent-text font-bold" style="font-size:11px;">03 // POSTGRESQL_SANDBOX_ENGINE</div>
+          <h2 class="font-display" style="margin:4px 0 0 0; font-size:1.45rem; font-weight:700; color:#FFFFFF;">
+            Live Portfolio SQL Workbench
+          </h2>
+        </div>
+        <div id="sqlExecStatus" class="font-mono" style="font-size:11px; color:#22C55E;">
+          [READY // TABLES: operator, skills, projects, experience]
+        </div>
+      </div>
+
+      <div id="sqlPresetBar" class="sql-preset-bar">
+        <button type="button" class="sql-preset-chip" data-sql="SELECT skill, category, proficiency, applied_in FROM skills WHERE core = TRUE;">
+          CORE_DE_STACK
+        </button>
+        <button type="button" class="sql-preset-chip" data-sql="SELECT id, domain, title, primary_metric, stack FROM projects WHERE domain = 'DATA_ENG';">
+          DATA_ENG_PROJECTS
+        </button>
+        <button type="button" class="sql-preset-chip" data-sql="SELECT * FROM operator;">
+          OPERATOR_PROFILE
+        </button>
+        <button type="button" class="sql-preset-chip" data-sql="SELECT period, organization, role FROM experience;">
+          LEADERSHIP_LOG
+        </button>
+      </div>
+
+      <div class="sql-input-row">
+        <input
+          id="sqlCommandInput"
+          type="text"
+          class="sql-command-input"
+          value="SELECT skill, category, proficiency, applied_in FROM skills WHERE core = TRUE;"
+          aria-label="SQL Query Command"
+        />
+        <button id="sqlRunBtn" type="button" class="btn-primary font-mono font-bold" style="padding:12px 20px; font-size:12px;">
+          RUN QUERY ▶
+        </button>
+      </div>
+
+      <div id="sqlResultTableWrap" class="sql-table-wrap"></div>
+    </section>
+
+    <!-- 04 // Engineering Deployments & Case Studies -->
+    <section id="projects" class="scroll-reveal">
+      <div class="section-header-bar">
+        <div>
+          <div class="font-mono accent-text font-bold" style="font-size:11px;">04 // ARCHIVE_DEPLOYMENTS</div>
+          <h2 class="font-display" style="margin:4px 0 0 0; font-size:1.5rem; font-weight:700;">
+            Verified Engineering &amp; Systems Archive
+          </h2>
+        </div>
+
+        <div id="sqlFilterBar" class="filter-toolbar" role="group" aria-label="Filter Deployments by Domain">
+          <button type="button" class="filter-btn is-active" data-filter="ALL">ALL [09]</button>
+          <button type="button" class="filter-btn" data-filter="DATA_ENG">DATA_ENG [04]</button>
+          <button type="button" class="filter-btn" data-filter="ML_RESEARCH">ML_RESEARCH [01]</button>
+          <button type="button" class="filter-btn" data-filter="3D_SIM">3D_&_GAME [02]</button>
+          <button type="button" class="filter-btn" data-filter="WEB_UI">WEB_UI [02]</button>
+        </div>
+      </div>
+
+      <div class="projects-centered-stage">
+        <div id="projectGrid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 05 // Academic & Organizational Audit Log -->
+    <section id="audit-log" class="audit-grid scroll-reveal">
+      <div class="surface-card crosshair-box" style="padding:28px;">
+        <div class="font-mono accent-text font-bold" style="font-size:11px;">05A // ACADEMIC_RECORD</div>
+        <h2 class="font-display" style="margin:4px 0 20px 0; font-size:1.35rem; font-weight:700;">
+          Education &amp; Database Specialization
+        </h2>
+        <div id="educationList" style="display:flex; flex-direction:column; gap:18px;"></div>
+      </div>
+
+      <div class="surface-card crosshair-box" style="padding:28px;">
+        <div class="font-mono accent-text font-bold" style="font-size:11px;">05B // OPERATIONAL_HISTORY</div>
+        <h2 class="font-display" style="margin:4px 0 20px 0; font-size:1.35rem; font-weight:700;">
+          Leadership, Game Dev &amp; Advisory
+        </h2>
+        <div id="experienceList" style="display:flex; flex-direction:column; gap:18px;"></div>
+      </div>
+    </section>
+
+    <!-- 06 // Direct Transmission Terminal -->
+    <footer id="transmission" class="transmission-footer scroll-reveal">
+      <div class="tx-grid">
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+          <div>
+            <div class="font-mono accent-text font-bold" style="font-size:11px;">06 // DIRECT_UPLINK_CHANNEL</div>
+            <h2 class="font-display" style="margin:6px 0 10px 0; font-size:1.55rem; font-weight:700; color:#FFFFFF;">
+              Initiate Transmission
+            </h2>
+            <p style="margin:0; font-size:0.86rem; line-height:1.6; opacity:0.8;">
+              Available for Data Engineering internships, ETL/warehouse architecture collaborations, and analytical database engineering roles.
+            </p>
+          </div>
+
+          <div class="font-mono" style="font-size:11px; display:flex; flex-direction:column; gap:6px; opacity:0.82;">
+            <div>DIRECT_EMAIL: <strong class="accent-text">satriodaniel03@gmail.com</strong></div>
+            <div>GITHUB: <a href="https://github.com/ActualDaniBeingTired" target="_blank" rel="noopener noreferrer" style="color:#F5F5F3;">github.com/ActualDaniBeingTired ↗</a></div>
+            <div>LINKEDIN: <a href="https://www.linkedin.com/in/danielspamungkas/" target="_blank" rel="noopener noreferrer" style="color:#F5F5F3;">linkedin.com/in/danielspamungkas ↗</a></div>
+            <div style="opacity:0.55; margin-top:6px;">KRAY INDUSTRIES // VITA NON SEMPER VACUA EST.</div>
+          </div>
+        </div>
+
+        <form id="transmissionForm" style="display:flex; flex-direction:column; gap:12px;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
+            <input id="txSenderName" type="text" class="tx-input" placeholder="YOUR_NAME / ORGANIZATION" required />
+            <select id="txSubject" class="tx-select" aria-label="Transmission Subject">
+              <option value="Data Engineering Internship Opportunity">SUBJECT: DATA ENGINEERING INTERNSHIP</option>
+              <option value="Database & ETL Pipeline Collaboration">SUBJECT: ETL &amp; WAREHOUSE COLLABORATION</option>
+              <option value="3D Modeling / Game Systems Commission">SUBJECT: 3D MODELING / GAME SYSTEMS</option>
+              <option value="General Inquiry — Kray INDUSTRIES">SUBJECT: GENERAL INQUIRY</option>
+            </select>
+          </div>
+
+          <textarea id="txMessage" rows="4" class="tx-textarea" placeholder="ENTER MESSAGE PAYLOAD FOR DANIEL SATRIO PAMUNGKAS..." required></textarea>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="submit" class="btn-primary font-mono font-bold" style="padding:11px 18px; font-size:11px;">
+              DISPATCH VIA GMAIL WEB ↗
+            </button>
+            <button id="txMailtoBtn" type="button" class="filter-btn" style="background:#1B1F25; color:#F5F5F3; border-color:#353B45; padding:11px 16px;">
+              OPEN DEFAULT MAIL CLIENT →
+            </button>
+          </div>
+        </form>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Slide-Over Architecture & Star-Schema Case Study Drawer -->
+  <div id="drawerOverlay" class="drawer-overlay"></div>
+  <aside id="projectDrawer" class="drawer-panel" aria-label="Project Technical Specification">
+    <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; border-bottom:1px solid var(--border-subtle); margin-bottom:24px;">
+      <span id="drawerIndex" class="font-mono font-bold accent-text" style="font-size:11px;">KRAY_SPEC // 01</span>
+      <button id="closeDrawerBtn" type="button" class="filter-btn">CLOSE [ESC] ✕</button>
+    </div>
+    <div id="drawerContent" style="display:flex; flex-direction:column; gap:20px;"></div>
+  </aside>
+
+  <script type="module" src="./js/App.js"></script>
+</body>
+</html>

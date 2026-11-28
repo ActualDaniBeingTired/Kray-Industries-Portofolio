@@ -1,0 +1,129 @@
+/* ==========================================================================
+   KRAY ENTERPRISE // RESET, 32PX GRID CANVAS, TYPOGRAPHY & PRIMITIVES
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  background-size: 32px 32px;
+  background-position: 0 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background-color: var(--accent-orange);
+  color: #FFFFFF;
+}
+
+.font-display { font-family: var(--font-display); }
+.font-mono { font-family: var(--font-mono); }
+.font-bold { font-weight: 700; }
+
+.accent-text { color: var(--accent-orange-deep); }
+.accent-bg { background-color: var(--accent-orange); }
+
+/* Container snapped to exact multiples of 32px (1280px = 40 * 32px, padding = 32px) */
+.container-xl {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+.surface-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.25s ease;
+}
+.surface-card:hover {
+  border-color: var(--accent-orange);
+}
+
+.crosshair-box {
+  position: relative;
+}
+.crosshair-box::before,
+.crosshair-box::after {
+  content: '+';
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0.45;
+  pointer-events: none;
+}
+.crosshair-box::before { top: 6px; left: 8px; }
+.crosshair-box::after { bottom: 6px; right: 8px; }
+
+.readout-box {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.section-divider {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-divider-top {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.btn-primary {
+  background-color: var(--accent-orange);
+  color: #FFFFFF;
+  border: 1px solid var(--accent-orange);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.btn-primary:hover {
+  background-color: var(--accent-orange-deep);
+}
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.filter-btn {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+.filter-btn:hover {
+  border-color: var(--accent-orange);
+}
+.filter-btn.is-active {
+  background-color: var(--accent-orange);
+  border-color: var(--accent-orange);
+  color: #FFFFFF;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #9CA3AF; }
+html.dark ::-webkit-scrollbar-thumb { background: #374151; }

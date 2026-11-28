@@ -1,0 +1,250 @@
+/* ==========================================================================
+   KRAY ENTERPRISE // STRUCTURAL GRIDS, HEADER, TICKER & DRAWER LAYOUTS
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: color-mix(in srgb, var(--bg-primary) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.header-inner {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-badge {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+@media (min-width: 1024px) {
+  .nav-links { display: flex; }
+}
+
+.nav-link {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s ease;
+}
+.nav-link:hover {
+  color: var(--accent-orange);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lanyard-ticker {
+  border-top: 1px solid var(--border-subtle);
+  background-color: #121417;
+  color: #F5F5F3;
+  overflow: hidden;
+  height: 32px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  user-select: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.lanyard-item {
+  display: inline-block;
+  padding: 0 20px;
+}
+
+/* Main Vertical Rhythm */
+.main-content {
+  padding-top: 32px;
+  padding-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+/* 01 // Hero Dossier Two-Column Grid */
+.hero-dossier-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: stretch;
+}
+@media (min-width: 1024px) {
+  .hero-dossier-grid {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+
+.hero-left-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.hero-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-name-single {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 6px 0 10px 0;
+}
+
+.hero-underline {
+  display: inline-block;
+  border-bottom: 3px solid var(--accent-orange);
+  padding-bottom: 4px;
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .spec-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.spec-grid > div {
+  padding: 16px;
+}
+.spec-grid > div + div {
+  border-top: 1px solid var(--border-subtle);
+}
+@media (min-width: 768px) {
+  .spec-grid > div + div {
+    border-top: none;
+    border-left: 1px solid var(--border-subtle);
+  }
+}
+
+/* Section Headers & Toolbars */
+.section-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 24px;
+}
+
+.filter-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+/* 04 // Centered Projects Grid */
+.projects-centered-stage {
+  width: min(1344px, calc(100vw - 48px));
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: stretch;
+}
+@media (min-width: 768px) {
+  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1120px) {
+  .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* 05 // Audit Log Two-Column Split */
+.audit-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+@media (min-width: 1024px) {
+  .audit-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Slide-Over Architecture Drawer */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(3px);
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.drawer-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 100%;
+  max-width: 672px;
+  background-color: var(--bg-primary);
+  border-left: 1px solid var(--border-strong);
+  z-index: 51;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+  padding: 32px;
+}
+.drawer-panel.is-open {
+  transform: translateX(0);
+}

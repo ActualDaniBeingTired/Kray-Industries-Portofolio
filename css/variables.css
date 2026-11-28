@@ -1,0 +1,35 @@
+/* ==========================================================================
+   KRAY ENTERPRISE // #F97316 ORANGE & STRICT 32PX GRID TOKENS
+   ========================================================================== */
+:root {
+  --grid-unit: 32px;
+  --bg-primary: #F5F5F3;
+  --bg-secondary: #FFFFFF;
+  --bg-elevated: #ECECE8;
+  --text-primary: #121417;
+  --text-muted: rgba(18, 20, 23, 0.68);
+  --border-subtle: #D4D4CE;
+  --border-strong: #121417;
+  --grid-line: rgba(18, 20, 23, 0.055);
+
+  --accent-orange: #F97316;
+  --accent-orange-deep: #EA580C;
+  --accent-orange-glow: rgba(249, 115, 22, 0.34);
+  --accent-dim: rgba(249, 115, 22, 0.11);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html.dark {
+  --bg-primary: #14171B;
+  --bg-secondary: #1B1F25;
+  --bg-elevated: #0F1114;
+  --text-primary: #F3F4F6;
+  --text-muted: rgba(243, 244, 246, 0.68);
+  --border-subtle: #2B3039;
+  --border-strong: #6B7280;
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --accent-orange-deep: #FB923C;
+}
