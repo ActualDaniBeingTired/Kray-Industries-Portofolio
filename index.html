@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KRAY INDUSTRIES // Daniel Satrio Pamungkas — Data Engineering Portfolio</title>
+  <title>KRAY ENTERPRISE // Daniel Satrio Pamungkas — Data Engineering Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./css/layout.css" />
   <link rel="stylesheet" href="./css/components.css" />
   <link rel="stylesheet" href="./css/animations.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
   <meta name="robots" content="index, follow, noimageindex" />
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 </head>
@@ -36,7 +37,7 @@
 
     <div class="boot-terminal crosshair-box">
       <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:11px;">
-        <span class="accent-text font-bold">KRAY_INDUSTRIES // BOOT_SEQ</span>
+        <span class="accent-text font-bold">KRAY_ENTERPRISE // BOOT_SEQ</span>
         <span style="opacity:0.65;">ARIUS_NODE_08</span>
       </div>
       <h2 class="font-display" style="margin:12px 0 4px 0; font-size:1.35rem; font-weight:700;">
@@ -70,7 +71,7 @@
         <div class="brand-badge font-mono font-bold accent-text">KE</div>
         <div>
           <div class="font-display font-bold" style="font-size:0.95rem; letter-spacing:0.03em;">
-            KRAY INDUSTRIES <span class="accent-text font-mono" style="font-size:11px;">// DE_NODE</span>
+            KRAY ENTERPRISE <span class="accent-text font-mono" style="font-size:11px;">// DE_NODE</span>
           </div>
           <div class="font-mono" style="font-size:10px; opacity:0.65;">VITA NON SEMPER VACUA EST.</div>
         </div>
@@ -104,13 +105,13 @@
     <div class="lanyard-ticker" aria-hidden="true">
       <div class="marquee-track">
         <span class="lanyard-item"><span class="accent-text">●</span> OPERATOR: DANIEL SATRIO PAMUNGKAS</span>
-        <span class="lanyard-item">PROTOCOL: KRAY ENTERPRISE</span>
+        <span class="lanyard-item">PROTOCOL: KRAY ENTERPRISE // ARIUS BRANCH</span>
         <span class="lanyard-item">MOTTO: "VITA NON SEMPER VACUA EST."</span>
         <span class="lanyard-item">STACK: POSTGRESQL • PYTHON • AIRFLOW • DOCKER • PYSPARK • THREE.JS</span>
         <span class="lanyard-item">GPA: 3.77 / 4.00 // BINUS UNIVERSITY @ALAM SUTERA</span>
         <span class="lanyard-item">STATUS: OPEN_TO_DATA_ENGINEERING_INTERNSHIP</span>
         <span class="lanyard-item"><span class="accent-text">●</span> OPERATOR: DANIEL SATRIO PAMUNGKAS</span>
-        <span class="lanyard-item">PROTOCOL: KRAY ENTERPRISE</span>
+        <span class="lanyard-item">PROTOCOL: KRAY ENTERPRISE // ARIUS BRANCH</span>
         <span class="lanyard-item">MOTTO: "VITA NON SEMPER VACUA EST."</span>
         <span class="lanyard-item">STACK: POSTGRESQL • PYTHON • AIRFLOW • DOCKER • PYSPARK • THREE.JS</span>
         <span class="lanyard-item">GPA: 3.77 / 4.00 // BINUS UNIVERSITY @ALAM SUTERA</span>
@@ -118,6 +119,16 @@
       </div>
     </div>
   </header>
+
+  <!-- Pinned section nav for phones & tablets (desktop uses the header links) -->
+  <nav class="mobile-nav" aria-label="Sections">
+    <a href="#dossier">01 DOSSIER</a>
+    <a href="#pipeline">02 PIPELINE</a>
+    <a href="#sql-workbench">03 SQL</a>
+    <a href="#projects">04 DEPLOYMENTS</a>
+    <a href="#audit-log">05 AUDIT</a>
+    <a href="#transmission">06 TRANSMIT</a>
+  </nav>
 
   <!-- Main Workspace -->
   <main id="top" class="container-xl main-content">
@@ -202,7 +213,7 @@
               <header class="id-hero">
                 <div class="id-lanyard-slot" aria-hidden="true"></div>
                 <div class="id-hero-top font-mono">
-                  <span>KRAY INDUSTRIES // ID_PASS</span>
+                  <span>KRAY ENTERPRISE // ID_PASS</span>
                   <span class="id-status"><span class="beacon-dot"></span>ACTIVE</span>
                 </div>
                 <div class="id-callsign font-display" aria-label="Callsign Dani">DaniBeingTired</div>
@@ -211,7 +222,7 @@
 
               <div class="id-card-body">
                 <div>
-                  <div class="id-name font-display">DaniDecker | Distarch</div>
+                  <div class="id-name font-display">Daniel Satrio Pamungkas</div>
                   <div class="font-mono id-node">NODE 213.23.68.138</div>
                 </div>
 
@@ -290,6 +301,7 @@
         </button>
       </div>
 
+      <div class="pipeline-swipe-hint" aria-hidden="true">swipe to explore ↔</div>
       <div id="zigzagPipelineCanvas" class="zigzag-stage-arena" aria-label="Interactive ETL Pipeline Nodes"></div>
       <div id="stageReadout" class="readout-box" style="padding:20px;"></div>
     </section>
@@ -400,7 +412,7 @@
             <div>DIRECT_EMAIL: <strong class="accent-text">satriodaniel03@gmail.com</strong></div>
             <div>GITHUB: <a href="https://github.com/ActualDaniBeingTired" target="_blank" rel="noopener noreferrer" style="color:#F5F5F3;">github.com/ActualDaniBeingTired ↗</a></div>
             <div>LINKEDIN: <a href="https://www.linkedin.com/in/danielspamungkas/" target="_blank" rel="noopener noreferrer" style="color:#F5F5F3;">linkedin.com/in/danielspamungkas ↗</a></div>
-            <div style="opacity:0.55; margin-top:6px;">KRAY INDUSTRIES // VITA NON SEMPER VACUA EST.</div>
+            <div style="opacity:0.55; margin-top:6px;">KRAY ENTERPRISE // VITA NON SEMPER VACUA EST.</div>
           </div>
         </div>
 
@@ -411,7 +423,7 @@
               <option value="Data Engineering Internship Opportunity">SUBJECT: DATA ENGINEERING INTERNSHIP</option>
               <option value="Database & ETL Pipeline Collaboration">SUBJECT: ETL &amp; WAREHOUSE COLLABORATION</option>
               <option value="3D Modeling / Game Systems Commission">SUBJECT: 3D MODELING / GAME SYSTEMS</option>
-              <option value="General Inquiry — Kray INDUSTRIES">SUBJECT: GENERAL INQUIRY</option>
+              <option value="General Inquiry — Kray Enterprise">SUBJECT: GENERAL INQUIRY</option>
             </select>
           </div>
 

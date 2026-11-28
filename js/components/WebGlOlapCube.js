@@ -83,7 +83,7 @@ export class WebGlOlapCube {
     // `false` = don't write inline px sizes; CSS (.webgl-telemetry-box canvas) sizes the canvas,
     // which stops the canvas from pushing the container taller on every resize.
     this.renderer.setSize(width, height, false);
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.matchMedia('(pointer: coarse)').matches ? 1.5 : 2));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.1;
