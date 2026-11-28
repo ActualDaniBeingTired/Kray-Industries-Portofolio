@@ -1,5 +1,5 @@
 export class AudioEngine {
-  constructor(videoId = 'ewLDa7Ywc4s') {
+  constructor(videoId = 'iXrDKYI1Go0') {
     this.videoId = videoId;
     this.ctx = null;
     this.master = null;
@@ -10,7 +10,7 @@ export class AudioEngine {
     this.ytReady = false;
     this.pendingPlay = false;
 
-    this.targetVolume = 15;
+    this.targetVolume = 20;
     this.currentVolume = 0;
     this.fadeInMs = 1200;
     this.fadeOutMs = 800;
