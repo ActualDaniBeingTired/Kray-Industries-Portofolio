@@ -65,7 +65,6 @@ body { overflow-x: clip; }
   /* Pipeline diagram keeps its proportions and scrolls sideways instead of squashing */
   .zigzag-stage-arena { grid-template-columns: repeat(5, minmax(136px, 1fr)); -webkit-overflow-scrolling: touch; }
   .zigzag-svg { min-width: 680px; }
-  .pipeline-swipe-hint { display: block; }
 
   /* Forms: 16px stops iOS from zooming in when a field is focused */
   .sql-command-input, .tx-input, .tx-select, .tx-textarea { font-size: 16px; }
@@ -74,7 +73,7 @@ body { overflow-x: clip; }
 
   /* Projects use the full phone width */
   .projects-centered-stage { width: calc(100vw - 32px); }
-  .projects-grid { gap: 20px; }
+  .projects-grid { gap: 20px; grid-template-columns: minmax(0, 1fr); }
 
   /* Boot screen fits short phone screens */
   .boot-overlay { padding: 16px; overflow-y: auto; }
@@ -93,4 +92,13 @@ body { overflow-x: clip; }
   opacity: 0.55;
   text-align: right;
   margin-bottom: 6px;
+}
+
+/* Grid/flex children may shrink below their content width (the usual cause of "page is wider than the phone") */
+.projects-grid > *, .hero-dossier-grid > *, .audit-grid > *, .tx-grid > *,
+.project-card, .project-card-body, .surface-card { min-width: 0; }
+.project-card-body { overflow-wrap: anywhere; }
+
+@media (max-width: 767px) {
+  .pipeline-swipe-hint { display: block; }
 }
