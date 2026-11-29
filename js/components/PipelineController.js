@@ -7,6 +7,7 @@ export class PipelineController {
     this.audio = audioEngine;
     this.activeIndex = 0;
     this.isSimulating = false;
+    this._burstTriggered = false;
   }
 
   render() {
@@ -63,15 +64,61 @@ export class PipelineController {
     this.updateReadout();
   }
 
+  _spawnShipBurst(count = 7) {
+    if (document.documentElement.classList.contains('kray-effects-disabled')) return;
+    const shipCount = Math.min(7, Math.max(6, count));
+    const layer = document.createElement('div');
+    layer.className = 'kray-ship-burst-layer';
+    layer.setAttribute('aria-hidden', 'true');
+
+    const vh = window.innerHeight || 800;
+    for (let i = 0; i < shipCount; i++) {
+      const ship = document.createElement('div');
+      ship.className = 'boot-aircraft-rig kray-burst-ship';
+      const topPx = Math.round(56 + Math.random() * Math.max(120, vh - 140));
+      const delaySec = (i * 0.14 + Math.random() * 0.1).toFixed(2);
+
+      ship.style.top = `${topPx}px`;
+      ship.style.animationDelay = `${delaySec}s`;
+
+      // Exact same aircraft SVG & left-to-right animation as the loading screen
+      ship.innerHTML = `
+        <svg viewBox="0 0 84 44" width="84" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon class="aircraft-afterburner" points="2,22 18,16 18,28" fill="#FB923C" />
+          <polygon points="16,22 30,9 66,17 82,22 66,27 30,35" fill="#F97316" />
+          <polygon points="32,16 56,19 56,25 32,28" fill="#121417" />
+          <line x1="22" y1="6" x2="46" y2="12" stroke="#F97316" stroke-width="2" />
+          <line x1="22" y1="38" x2="46" y2="32" stroke="#F97316" stroke-width="2" />
+        </svg>
+      `;
+      layer.appendChild(ship);
+
+      if (this.audio && typeof this.audio.playShipWoosh === 'function' && i % 2 === 0) {
+        this.audio.playShipWoosh(Number(delaySec));
+      }
+    }
+
+    document.body.appendChild(layer);
+    setTimeout(() => layer.remove(), 4200);
+  }
+
   runSimulation() {
     if (this.isSimulating) return;
     this.isSimulating = true;
+    this._burstTriggered = false;
     if (this.simBtn) this.simBtn.textContent = '[ EXECUTING_BATCH_TRACE... ]';
 
     let step = 0;
     const advance = () => {
       if (this.audio) this.audio.playNodeSelect(step);
       this.selectStage(step);
+
+      // Once batch trace reaches the 5th stage (index 4), burst 6-7 ships from left to right
+      if (step >= 4 && !this._burstTriggered) {
+        this._burstTriggered = true;
+        this._spawnShipBurst(7);
+      }
+
       step += 1;
       if (step < this.stages.length) {
         setTimeout(advance, 520);

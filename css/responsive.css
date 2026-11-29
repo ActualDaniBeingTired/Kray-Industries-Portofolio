@@ -60,7 +60,7 @@ body { overflow-x: clip; }
   .webgl-zoom-btn { width: 40px; height: 40px; }
   .id-card-shell { min-height: 580px; }
   .id-github-repo-name { max-width: 108px; }
-  .id-callsign { font-size: 72px; }
+  .id-callsign { font-size: clamp(26px, 7.8vw, 36px); overflow-wrap: anywhere; }
 
   /* Pipeline diagram keeps its proportions and scrolls sideways instead of squashing */
   .zigzag-stage-arena { grid-template-columns: repeat(5, minmax(136px, 1fr)); -webkit-overflow-scrolling: touch; }
@@ -101,4 +101,44 @@ body { overflow-x: clip; }
 
 @media (max-width: 767px) {
   .pipeline-swipe-hint { display: block; }
+}
+
+/* Phone / Mobile Callsign Scaling */
+@media (max-width: 768px) {
+  .callsign,
+  .operator-callsign,
+  [data-callsign] {
+    font-size: clamp(1.1rem, 5.5vw, 1.85rem);
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 480px) {
+  .callsign,
+  .operator-callsign,
+  [data-callsign] {
+    font-size: clamp(0.95rem, 6vw, 1.4rem);
+    letter-spacing: 0.02em;
+  }
+}
+@media (max-width: 767px) {
+  .boot-overlay {
+    align-items: flex-start;
+    padding-top: 64px;
+  }
+  .star-inspector__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .star-inspector__actions .star-btn {
+    min-height: 40px;
+    justify-content: center;
+  }
+  .sql-table-wrap,
+  .star-inspector__table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
 }

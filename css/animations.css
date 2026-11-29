@@ -128,9 +128,10 @@
   }
 }
 
+/* Positioned cleanly in the top margin above the centered boot terminal */
 .boot-aircraft-lane {
   position: fixed;
-  top: 15%;
+  top: 12px;
   left: 0;
   width: 100vw;
   height: 52px;

@@ -245,4 +245,63 @@ export class AudioEngine {
     osc.start(now);
     osc.stop(now + 0.17);
   }
+
+  playShipWoosh(delaySec = 0) {
+    if (!this.sfxEnabled) return;
+    this.ensureContext();
+    const start = this.ctx.currentTime + Math.max(0, delaySec);
+    const dur = 0.72;
+
+    // Filtered pink/white noise burst for jet air rush
+    const bufferSize = Math.floor(this.ctx.sampleRate * dur);
+    const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+    const output = noiseBuffer.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < bufferSize; i++) {
+      const white = Math.random() * 2 - 1;
+      b0 = 0.99765 * b0 + white * 0.099046;
+      b1 = 0.96300 * b1 + white * 0.2965164;
+      b2 = 0.57000 * b2 + white * 1.0526913;
+      output[i] = (b0 + b1 + b2 + white * 0.1848) * 0.14;
+    }
+
+    const noise = this.ctx.createBufferSource();
+    noise.buffer = noiseBuffer;
+
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.Q.setValueAtTime(1.6, start);
+    filter.frequency.setValueAtTime(220, start);
+    filter.frequency.exponentialRampToValueAtTime(1150, start + dur * 0.35);
+    filter.frequency.exponentialRampToValueAtTime(180, start + dur);
+
+    // Subtle turbine Doppler hum
+    const osc = this.ctx.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(190, start);
+    osc.frequency.exponentialRampToValueAtTime(340, start + dur * 0.32);
+    osc.frequency.exponentialRampToValueAtTime(110, start + dur);
+
+    const oscGain = this.ctx.createGain();
+    oscGain.gain.setValueAtTime(0.0001, start);
+    oscGain.gain.exponentialRampToValueAtTime(0.022, start + dur * 0.3);
+    oscGain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(0.11, start + dur * 0.32);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.master);
+
+    osc.connect(oscGain);
+    oscGain.connect(this.master);
+
+    noise.start(start);
+    noise.stop(start + dur + 0.02);
+    osc.start(start);
+    osc.stop(start + dur + 0.02);
+  }
 }

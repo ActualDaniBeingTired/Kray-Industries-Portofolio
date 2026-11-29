@@ -11,13 +11,14 @@ import { ProjectGridView } from './components/ProjectGridView.js';
 import { ArchitectureDrawer } from './components/ArchitectureDrawer.js';
 import { TransmissionController } from './components/TransmissionController.js';
 import { MediaGuard } from './components/MediaGuard.js';
+import { PortfolioLivelyBg } from './components/PortfolioLivelyBg.js';
 
 class PortfolioApp {
   constructor() {
     this.audio = new AudioEngine();
     this.repository = new DataRepository('./data/portfolio-data.json');
-    this.bootScreen = new BootScreenController('bootOverlay', 'bootProgressBar', 'bootLogText', 'bootEnterBtn', this.audio);
     this.themeController = new ThemeController('themeToggle', 'modeLabel', this.audio);
+    this.bootScreen = new BootScreenController('bootOverlay', 'bootProgressBar', 'bootLogText', 'bootEnterBtn', this.audio, this.themeController);
     this.operatorCard = new OperatorCardController('operatorIdCard', 'operatorIdSheen', 'flipOperatorCardBtn', this.audio);
     this.drawer = new ArchitectureDrawer('drawerOverlay', 'projectDrawer', 'drawerIndex', 'drawerContent', 'closeDrawerBtn', this.audio);
     this.transmission = new TransmissionController('transmissionForm', 'satriodaniel03@gmail.com', this.audio);
@@ -25,12 +26,15 @@ class PortfolioApp {
 
   async init() {
     new MediaGuard().init();
-    this.bootScreen.run();
+    this.livelyBg = new PortfolioLivelyBg('krayPortfolioLivelyBg', this.audio);
+    this.livelyBg.init();
     this.themeController.init();
+    this.bootScreen.run();
     this.operatorCard.init();
     this.drawer.init();
     this.transmission.init();
     this.bindAudioToggles();
+    this.bindBootOptionsButton();
     this.bindClipboard();
     this.bindScrollReveal();
 
@@ -39,7 +43,7 @@ class PortfolioApp {
     try {
       const statusEl = document.getElementById('webglModelStatus');
       const defaultStatus = statusEl ? statusEl.textContent : '';
-      this.viewer = new WebGlOlapCube(document.getElementById('webglOlapViewport'), {
+      window.__krayViewer = this.viewer = new WebGlOlapCube(document.getElementById('webglOlapViewport'), {
         modelPath: './assets/models/models.glb',
         onProgress: (pct) => { if (statusEl) statusEl.textContent = `LOADING MODEL // ${pct}%`; },
         onLoadComplete: (model) => { if (statusEl) statusEl.textContent = model ? 'MODEL: models.glb // LOADED' : defaultStatus; }
@@ -48,6 +52,16 @@ class PortfolioApp {
         const el = document.getElementById(id);
         if (el) el.addEventListener('click', () => { fn(); if (this.audio) this.audio.playClick(); });
       };
+      const wireBtn = document.getElementById('webglWireframeToggle');
+      if (wireBtn && this.viewer) {
+        wireBtn.addEventListener('click', () => {
+          const active = this.viewer.toggleWireframe();
+          wireBtn.textContent = active ? 'W*' : 'W';
+          wireBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          wireBtn.classList.toggle('is-active', active);
+          if (this.audio && this.audio.sfxEnabled) this.audio.playClick();
+        });
+      }
       bind('webglZoomIn', () => this.viewer.zoomIn());
       bind('webglZoomOut', () => this.viewer.zoomOut());
       bind('webglZoomReset', () => this.viewer.resetZoom());
@@ -114,6 +128,7 @@ class PortfolioApp {
         const active = this.audio.toggleBgm();
         bgmLabel.textContent = active ? 'ON' : 'OFF';
         if (active) this.audio.playClick();
+        if (this.bootScreen) this.bootScreen.syncFromExternalAudio();
       });
     }
 
@@ -121,6 +136,7 @@ class PortfolioApp {
       sfxBtn.addEventListener('click', () => {
         const active = this.audio.toggleSfx();
         sfxLabel.textContent = active ? 'ON' : 'OFF';
+        if (this.bootScreen) this.bootScreen.syncFromExternalAudio();
       });
     }
   }
@@ -149,6 +165,16 @@ class PortfolioApp {
           <p style="margin:6px 0 0 0; font-size:0.84rem; opacity:0.82; line-height:1.55;">${exp.notes}</p>
         </div>
       `).join('');
+    }
+  }
+
+
+  bindBootOptionsButton() {
+    const openBtn = document.getElementById('openBootOptionsBtn');
+    if (openBtn && this.bootScreen) {
+      openBtn.addEventListener('click', () => {
+        this.bootScreen.reopen();
+      });
     }
   }
 

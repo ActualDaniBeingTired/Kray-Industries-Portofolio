@@ -1,0 +1,762 @@
+/* ==========================================================================
+   KRAY ENTERPRISE // BOXY TERMINAL, BOOT HUD CLARITY, STANDALONE TICKS & DARK SCHEMA
+   ========================================================================== */
+
+/* Crisp boxy terminal geometry */
+.boot-terminal,
+.star-schema,
+.star-node,
+.star-join-pill,
+.star-btn,
+.boot-continue-btn,
+.boot-theme-btn,
+.boot-mini-btn,
+.boot-advisory,
+.boot-tick-row,
+.boot-tick-box,
+.boot-cursor-hud,
+.id-card-shell,
+.id-card-face,
+.schema-col-chip {
+  border-radius: 0 !important;
+}
+
+.boot-terminal {
+  position: relative;
+  z-index: 5;
+  border: 2px solid var(--border-strong);
+  box-shadow: 6px 6px 0 var(--border-strong);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  transition: transform 0.14s ease-out, box-shadow 0.2s ease;
+}
+
+/* ==========================================================================
+   BOOT SCREEN PROCEDURAL HUD OVERLAYS (HIGH CLARITY IN LIGHT & DARK MODE)
+   ========================================================================== */
+.boot-overlay {
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+.boot-tactical-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Chromatic glitch pulse on milestone steps */
+@keyframes terminalGlitchPulse {
+  0% {
+    box-shadow: 6px 6px 0 var(--border-strong), -4px 0 0 rgba(249, 115, 22, 0.75), 4px 0 0 rgba(56, 189, 248, 0.65);
+  }
+  50% {
+    box-shadow: 6px 6px 0 var(--border-strong), 5px 0 0 rgba(249, 115, 22, 0.85), -5px 0 0 rgba(56, 189, 248, 0.75);
+  }
+  100% {
+    box-shadow: 6px 6px 0 var(--border-strong);
+  }
+}
+
+.boot-terminal.is-glitching {
+  animation: terminalGlitchPulse 0.19s steps(2, end);
+}
+
+/* Flanking Hex / SQL Kernel Memory Waterfalls — high clarity in light mode */
+@keyframes telemetryScrollUp {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.boot-telemetry-stream {
+  position: fixed;
+  top: 12%;
+  bottom: 12%;
+  width: 250px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.85;
+  letter-spacing: 0.05em;
+  color: #121417;
+  opacity: 0.72;
+  mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+}
+
+html.dark .boot-telemetry-stream {
+  color: rgba(243, 244, 246, 0.75);
+  opacity: 0.52;
+}
+
+.boot-telemetry-stream--left {
+  left: 24px;
+  text-align: left;
+}
+
+.boot-telemetry-stream--right {
+  right: 24px;
+  text-align: right;
+}
+
+.boot-telemetry-stream div {
+  animation: telemetryScrollUp 9s linear infinite;
+}
+
+/* Tactical Cursor Coordinate Readout */
+.boot-cursor-hud {
+  position: fixed;
+  top: 72px;
+  right: 24px;
+  z-index: 6;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 5px 9px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-secondary);
+  color: var(--accent-orange-deep);
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .boot-cursor-hud {
+    top: 64px;
+    right: 12px;
+    font-size: 9px;
+    padding: 4px 7px;
+  }
+  .boot-advisory__top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .boot-tick-row {
+    grid-template-columns: 20px 1fr;
+  }
+  .boot-tick-state {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 2px;
+  }
+}
+
+/* Hide Boot HUD overlays when user unchecks BOOT RADAR & HUD OVERLAY */
+.kray-boot-hud-off .boot-tactical-canvas,
+.kray-boot-hud-off .boot-telemetry-stream,
+.kray-boot-hud-off .boot-cursor-hud {
+  display: none !important;
+}
+
+/* Disable sonar / ship / ambient animations when user unchecks MOTION & AMBIENT FX,
+   WHILE PRESERVING the 180-degree card flip animation (.id-card-flipper)! */
+html.kray-effects-disabled .boot-aircraft-lane,
+html.kray-effects-disabled .boot-sonar-ping,
+html.kray-effects-disabled .boot-aircraft-rig,
+html.kray-effects-disabled .aircraft-afterburner,
+html.kray-effects-disabled .id-card-sheen,
+.kray-boot-fx-off .boot-aircraft-lane,
+.kray-boot-fx-off .boot-sonar-ping,
+.kray-boot-fx-off .boot-aircraft-rig,
+.kray-boot-fx-off .aircraft-afterburner {
+  display: none !important;
+  animation: none !important;
+}
+
+html.kray-effects-disabled *:not(.id-card-flipper),
+html.kray-effects-disabled *:not(.id-card-flipper)::before,
+html.kray-effects-disabled *:not(.id-card-flipper)::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+html.kray-effects-disabled .id-card-flipper {
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@media (max-width: 1100px) {
+  .boot-telemetry-stream {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   STANDALONE SYSTEM OPTIONS / FEATURE TICKS MATRIX ON LOADING SCREEN
+   ========================================================================== */
+.boot-advisory {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.boot-advisory__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.boot-advisory__title {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent-orange-deep);
+}
+
+.boot-tick-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.boot-tick-row {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.boot-tick-row:hover {
+  border-color: var(--accent-orange);
+}
+
+.boot-tick-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.boot-tick-box {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boot-tick-input:checked + .boot-tick-box {
+  background: var(--accent-orange);
+  border-color: var(--border-strong);
+}
+
+.boot-tick-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.boot-tick-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.boot-tick-desc {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.boot-tick-state {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border: 1px solid var(--border-strong);
+}
+
+.boot-tick-state.is-on {
+  background: rgba(249, 115, 22, 0.14);
+  color: var(--accent-orange-deep);
+}
+
+.boot-tick-state.is-off {
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+}
+
+.boot-mini-btn,
+.boot-theme-btn,
+.boot-continue-btn,
+.star-btn {
+  font-family: var(--font-mono);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  padding: 6px 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.boot-mini-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.boot-mini-btn:hover:not(:disabled),
+.boot-theme-btn:hover,
+.star-btn:hover {
+  border-color: var(--accent-orange);
+}
+
+.star-btn--primary,
+.boot-continue-btn {
+  background: #F97316;
+  border-color: var(--border-strong);
+  color: #FFFFFF;
+  padding: 8px 12px;
+  font-size: 11px;
+}
+
+/* ==========================================================================
+   STAR SCHEMA INTERACTIVE EXPLORER — ALWAYS DARK SURFACE
+   ========================================================================== */
+.star-schema {
+  border: 1.5px solid #2B3039;
+  padding: 14px;
+  background: #0F1114;
+  color: #F3F4F6;
+  margin-bottom: 14px;
+}
+
+.star-schema__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #2B3039;
+}
+
+.star-schema__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #F97316;
+}
+
+.star-schema__title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: #FFFFFF;
+}
+
+.star-schema__hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(243, 244, 246, 0.68);
+}
+
+.star-map-wrapper {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.star-connector-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.star-line {
+  stroke: #4B5563;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  opacity: 0.75;
+}
+
+.star-line.is-highlighted {
+  stroke: #F97316;
+  stroke-width: 2.5;
+  stroke-dasharray: none;
+  opacity: 1;
+}
+
+.star-hub-dot {
+  fill: #F97316;
+}
+
+.star-map {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.star-map__dims {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.star-node {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 3px;
+  padding: 9px 11px;
+  border: 1.5px solid #374151;
+  background: #1B1F25;
+  color: #F3F4F6;
+  cursor: pointer;
+}
+
+.star-node:hover {
+  border-color: #F97316;
+  box-shadow: 3px 3px 0 #F97316;
+}
+
+.star-node.is-selected {
+  border-color: #F97316;
+  background: #232830;
+  box-shadow: 4px 4px 0 #F97316;
+}
+
+.star-node--fact {
+  min-width: 185px;
+  border-width: 2px;
+  border-color: #F97316;
+  background: #181C22;
+}
+
+.star-node__tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #FB923C;
+}
+
+.star-node__name {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #FFFFFF;
+}
+
+.star-node__join {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(243, 244, 246, 0.7);
+}
+
+.star-inspector {
+  border-top: 1.5px solid #2B3039;
+  padding-top: 12px;
+}
+
+.star-inspector__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.star-inspector__meta strong {
+  color: #FFFFFF;
+}
+
+.star-inspector__meta p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: rgba(243, 244, 246, 0.75);
+}
+
+.star-join-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 5px 8px;
+  background: #1B1F25;
+  color: #F8FAFC;
+  border: 1px solid #374151;
+}
+
+.star-inspector__table-wrap {
+  overflow-x: auto;
+  margin-bottom: 10px;
+}
+
+.star-columns-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.star-columns-table th,
+.star-columns-table td {
+  padding: 6px 8px;
+  border: 1px solid #2B3039;
+  text-align: left;
+  color: #F3F4F6;
+}
+
+.star-columns-table th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  background: #1B1F25;
+  color: #FFFFFF;
+}
+
+.schema-col-chip {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #F8FAFC;
+  padding: 2px 4px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.schema-col-chip:hover {
+  border-color: #F97316;
+  background: rgba(249, 115, 22, 0.14);
+}
+
+.schema-type {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: #FB923C;
+}
+
+.star-inspector__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.star-schema .star-btn {
+  border-color: #374151;
+  background: #1B1F25;
+  color: #F3F4F6;
+}
+
+.star-feedback {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #22C55E;
+}
+
+@media (max-width: 768px) {
+  .star-map {
+    grid-template-columns: 1fr;
+  }
+  .star-connector-svg {
+    display: none;
+  }
+}
+
+/* Slightly roomier header container & nav fit */
+.site-header .container-xl {
+  max-width: 1380px;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* Lively subtle loading-screen-inspired canvas over the portfolio 32px grid */
+.kray-lively-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+html.kray-effects-disabled .kray-lively-bg-canvas {
+  display: none !important;
+}
+
+/* Pipeline active node & flow pulse */
+.zigzag-node-slot .node-circle-btn.is-active {
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.24);
+}
+
+.webgl-zoom-btn.webgl-mode-btn {
+  width: auto;
+  min-width: 42px;
+  height: 26px;
+  padding: 0 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.webgl-zoom-btn.webgl-mode-btn.is-active {
+  background: var(--accent-orange);
+  border-color: var(--accent-orange);
+  color: #FFFFFF;
+}
+
+.webgl-hud-bottom {
+  pointer-events: auto;
+}
+.webgl-hud-bottom > span:first-child {
+  pointer-events: none;
+}
+.webgl-hud-bottom-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.webgl-wire-pill {
+  height: 22px;
+  min-width: 24px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: #F5F5F3;
+  background: rgba(18, 20, 23, 0.9);
+  border: 1px solid #353B45;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+.webgl-wire-pill:hover,
+.webgl-wire-pill.is-active {
+  background: var(--accent-orange);
+  border-color: var(--accent-orange);
+  color: #FFFFFF;
+}
+
+/* Batch trace 5th-stage left-to-right ship burst */
+.kray-ship-burst-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 95;
+  overflow: hidden;
+}
+
+.kray-burst-ship {
+  position: fixed;
+  left: 0;
+  opacity: 0;
+  animation: aircraftLeftToRight 3.0s linear 1 forwards;
+}
+
+/* RUN QUERY button & result panel execution feedback */
+@keyframes sqlRunPulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.65); }
+  50% { transform: scale(0.97); box-shadow: 0 0 0 8px rgba(249, 115, 22, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+}
+
+@keyframes sqlResultSweep {
+  0% { opacity: 0.35; transform: translateY(4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.is-executing {
+  animation: sqlRunPulse 0.38s ease-out;
+}
+
+.sql-result-flash {
+  animation: sqlResultSweep 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Enhanced SQL RUN QUERY & Result Table Animations */
+@keyframes sqlInputGlow {
+  0% { border-color: var(--accent-orange); box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.35); }
+  100% { border-color: var(--border-subtle); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+}
+
+@keyframes sqlRowSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-8px);
+    background-color: rgba(249, 115, 22, 0.18);
+  }
+  60% {
+    background-color: rgba(249, 115, 22, 0.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    background-color: transparent;
+  }
+}
+
+@keyframes sqlStatusPop {
+  0% { opacity: 0.25; transform: translateY(-2px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.sql-input-flash {
+  animation: sqlInputGlow 0.42s ease-out;
+}
+
+.sql-row-enter {
+  opacity: 0;
+  animation: sqlRowSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.sql-status-pop {
+  display: inline-block;
+  animation: sqlStatusPop 0.28s ease-out;
+}
+
+.sql-result-flash {
+  position: relative;
+  overflow: hidden;
+}
+
+.sql-result-flash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(249, 115, 22, 0.22) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: sqlScanSweep 0.42s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes sqlScanSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}

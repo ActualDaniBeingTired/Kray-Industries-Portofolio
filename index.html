@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https: data: blob:; worker-src 'self' blob:; frame-src https://www.youtube.com https://www.youtube-nocookie.com;">
   <title>KRAY INDUSTRIES // Daniel Satrio Pamungkas — Data Engineering Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,10 +14,13 @@
   <link rel="stylesheet" href="./css/components.css" />
   <link rel="stylesheet" href="./css/animations.css" />
   <link rel="stylesheet" href="./css/responsive.css" />
+  <link rel="stylesheet" href="./css/upgrades.css" />
+  <link rel="icon" type="image/png" href="./assets/image/WebsiteIcon.png" />
   <meta name="robots" content="index, follow, noimageindex" />
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 </head>
 <body>
+  <canvas id="krayPortfolioLivelyBg" class="kray-lively-bg-canvas" aria-hidden="true"></canvas>
   <!-- Hidden YouTube Audio Host (BGM V3: X49VcavxZuE) -->
   <div id="ytBgmPlayer" style="position:fixed; width:1px; height:1px; opacity:0; pointer-events:none; overflow:hidden;" aria-hidden="true"></div>
 
@@ -54,6 +58,7 @@
       <div id="bootLogText" class="font-mono" style="font-size:11px; min-height:18px; opacity:0.85;">
         [00/04] STANDBY // AWAITING KERNEL HANDSHAKE...
       </div>
+      <div id="bootWarningMount"></div>
 
       <div style="margin-top:20px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
         <span class="font-mono" style="font-size:10px; opacity:0.55;">PRESS [ENTER] OR CLICK TO MOUNT</span>
@@ -94,6 +99,9 @@
         <button id="sfxToggle" type="button" class="filter-btn" title="Toggle UI Telemetry SFX">
           <span>SFX:</span>
           <strong id="sfxLabel" class="accent-text">ON</strong>
+        </button>
+        <button id="openBootOptionsBtn" type="button" class="filter-btn" title="Open Boot & System Options Menu">
+          <span>SYS_OPTS</span>
         </button>
         <button id="themeToggle" type="button" class="filter-btn" title="Switch Light / Dark Surface">
           <span class="beacon-dot"></span>
@@ -190,13 +198,16 @@
             <span>WEBGL_2.0 // THREE.JS</span>
           </div>
           <div class="webgl-zoom" role="group" aria-label="Zoom controls">
-            <button type="button" id="webglZoomIn" class="webgl-zoom-btn" aria-label="Zoom in">+</button>
-            <button type="button" id="webglZoomOut" class="webgl-zoom-btn" aria-label="Zoom out">−</button>
-            <button type="button" id="webglZoomReset" class="webgl-zoom-btn webgl-zoom-reset" aria-label="Reset view">⟲</button>
+            <button type="button" id="webglZoomIn" class="webgl-zoom-btn" aria-label="Zoom in" title="Zoom in">+</button>
+            <button type="button" id="webglZoomOut" class="webgl-zoom-btn" aria-label="Zoom out" title="Zoom out">−</button>
+            <button type="button" id="webglZoomReset" class="webgl-zoom-btn webgl-zoom-reset" aria-label="Reset view" title="Reset view">⟲</button>
           </div>
           <div class="webgl-hud-bottom">
             <span>DRAG TO ORBIT 360° // CV-90 HOLOGRAM</span>
-            <span>SLOT: ./ASSETS/MODELS/ [READY]</span>
+            <span class="webgl-hud-bottom-right">
+              <button type="button" id="webglWireframeToggle" class="webgl-wire-pill" title="Toggle Wireframe Mode" aria-pressed="false">W</button>
+              <span>SLOT: ./ASSETS/MODELS/ [READY]</span>
+            </span>
           </div>
         </div>
       </div>
@@ -320,6 +331,7 @@
         </div>
       </div>
 
+      <div id="starSchemaMount"></div>
       <div id="sqlPresetBar" class="sql-preset-bar">
         <button type="button" class="sql-preset-chip" data-sql="SELECT skill, category, proficiency, applied_in FROM skills WHERE core = TRUE;">
           CORE_DE_STACK

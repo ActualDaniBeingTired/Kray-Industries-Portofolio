@@ -11,7 +11,7 @@
     "affiliation": "BINUS University @Alam Sutera",
     "major": "Computer Science (Database Technology)",
     "gpa": "3.77 / 4.00",
-    "gpaNote": "Semesters 1 to 4 \u2022 BINUS",
+    "gpaNote": "Semesters 1 to 4 • BINUS",
     "status": "OPEN_TO_DE_INTERNSHIP",
     "email": "satriodaniel03@gmail.com",
     "github": "https://github.com/ActualDaniBeingTired",
@@ -355,7 +355,7 @@
       "sqlSample": null,
       "links": [
         {
-          "label": "OPEN_TABLEAU_DASHBOARD \u2197",
+          "label": "OPEN_TABLEAU_DASHBOARD ↗",
           "url": "https://public.tableau.com/app/profile/maria.linggar4984/viz/Tableau_DataVisualization_Kelompok8/EmployeeDashboard"
         }
       ]
@@ -443,7 +443,7 @@
       "sqlSample": null,
       "links": [
         {
-          "label": "LAUNCH_DANIS_GUNSHOP_ROBLOX \u2197",
+          "label": "LAUNCH_DANIS_GUNSHOP_ROBLOX ↗",
           "url": "https://www.roblox.com/games/13982641360/Danis-Gunshop"
         }
       ]
@@ -475,11 +475,11 @@
       "sqlSample": null,
       "links": [
         {
-          "label": "GITHUB_REPOSITORY \u2197",
+          "label": "GITHUB_REPOSITORY ↗",
           "url": "https://github.com/ActualDaniBeingTired/MP_Job_Seeker"
         },
         {
-          "label": "FIGMA_PROTOTYPE \u2197",
+          "label": "FIGMA_PROTOTYPE ↗",
           "url": "https://www.figma.com/proto/ZnxbsiII6Io5gxpfNdxuMR/Medical-Portal-Job-Seeker?node-id=1-22&starting-point-node-id=1%3A22"
         }
       ]
@@ -511,7 +511,7 @@
       "sqlSample": null,
       "links": [
         {
-          "label": "FIGMA_PROTOTYPE \u2197",
+          "label": "FIGMA_PROTOTYPE ↗",
           "url": "https://www.figma.com/proto/9vPLQjmimDe8ugBTFp79Rj/V-Phone-Project?node-id=9-440"
         }
       ]
@@ -586,9 +586,6 @@
       "period": "DEC 2025 - PRESENT",
       "organization": "MSIG Life",
       "role": "Insurance Agent (FC Level)"
-    },
-    {
-      "modelPath": "./assets/models/models.glb"
     }
   ]
 }

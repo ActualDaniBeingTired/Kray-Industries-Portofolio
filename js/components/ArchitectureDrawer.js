@@ -12,7 +12,7 @@ export class ArchitectureDrawer {
     if (this.overlay) this.overlay.addEventListener('click', () => this.close());
     if (this.closeBtn) {
       this.closeBtn.addEventListener('click', () => {
-        if (this.audio) this.audio.playClick();
+        if (this.audio && this.audio.sfxEnabled) this.audio.playClick();
         this.close();
       });
     }

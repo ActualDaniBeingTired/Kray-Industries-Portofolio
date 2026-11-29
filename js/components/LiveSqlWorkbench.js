@@ -1,3 +1,5 @@
+import { StarSchemaExplorer } from './StarSchemaExplorer.js';
+
 export class LiveSqlWorkbench {
   constructor(inputId, runBtnId, presetBarId, statusId, tableWrapId, repository, audioEngine = null) {
     this.input = document.getElementById(inputId);
@@ -12,12 +14,23 @@ export class LiveSqlWorkbench {
   init() {
     if (!this.input || !this.tableWrap) return;
 
+    const schemaMount = document.getElementById('starSchemaMount');
+    if (schemaMount) {
+      new StarSchemaExplorer(schemaMount, {
+        onSelectQuery: (sql) => {
+          if (this.audio) this.audio.playClick();
+          this.input.value = sql;
+          this.runWithAnimation(this.input.value);
+        }
+      });
+    }
+
     if (this.presetBar) {
       this.presetBar.querySelectorAll('.sql-preset-chip').forEach(btn => {
         btn.addEventListener('click', () => {
           if (this.audio) this.audio.playClick();
           this.input.value = btn.dataset.sql;
-          this.execute(this.input.value);
+          this.runWithAnimation(this.input.value);
         });
       });
     }
@@ -25,7 +38,7 @@ export class LiveSqlWorkbench {
     if (this.runBtn) {
       this.runBtn.addEventListener('click', () => {
         if (this.audio) this.audio.playClick();
-        this.execute(this.input.value);
+        this.runWithAnimation(this.input.value);
       });
     }
 
@@ -33,11 +46,60 @@ export class LiveSqlWorkbench {
       if (e.key === 'Enter') {
         e.preventDefault();
         if (this.audio) this.audio.playClick();
-        this.execute(this.input.value);
+        this.runWithAnimation(this.input.value);
       }
     });
 
-    this.execute(this.input.value);
+    this.execute(this.input.value, false);
+  }
+
+  runWithAnimation(rawQuery) {
+    this._triggerRunAnimation();
+    this.execute(rawQuery, true);
+  }
+
+  _triggerRunAnimation() {
+    if (this.runBtn) {
+      const origLabel = this.runBtn.dataset.origLabel || this.runBtn.textContent.trim();
+      this.runBtn.dataset.origLabel = origLabel;
+      this.runBtn.classList.remove('is-executing');
+      void this.runBtn.offsetWidth;
+      this.runBtn.classList.add('is-executing');
+      this.runBtn.textContent = 'EXECUTING...';
+      clearTimeout(this._btnTimer);
+      this._btnTimer = setTimeout(() => {
+        if (this.runBtn) {
+          this.runBtn.classList.remove('is-executing');
+          this.runBtn.textContent = origLabel;
+        }
+      }, 360);
+    }
+
+    if (this.input) {
+      this.input.classList.remove('sql-input-flash');
+      void this.input.offsetWidth;
+      this.input.classList.add('sql-input-flash');
+      clearTimeout(this._inputTimer);
+      this._inputTimer = setTimeout(() => {
+        if (this.input) this.input.classList.remove('sql-input-flash');
+      }, 420);
+    }
+
+    if (this.tableWrap) {
+      this.tableWrap.classList.remove('sql-result-flash');
+      void this.tableWrap.offsetWidth;
+      this.tableWrap.classList.add('sql-result-flash');
+      clearTimeout(this._wrapTimer);
+      this._wrapTimer = setTimeout(() => {
+        if (this.tableWrap) this.tableWrap.classList.remove('sql-result-flash');
+      }, 480);
+    }
+
+    if (this.statusEl) {
+      this.statusEl.classList.remove('sql-status-pop');
+      void this.statusEl.offsetWidth;
+      this.statusEl.classList.add('sql-status-pop');
+    }
   }
 
   getTables() {
@@ -60,11 +122,18 @@ export class LiveSqlWorkbench {
         primary_metric: p.metrics[0] || '',
         stack: p.stack.slice(0, 3).join(', ')
       })),
-      experience: this.repo.getSqlExperience()
+      experience: this.repo
+        .getSqlExperience()
+        .filter(item => item && (item.period || item.organization || item.role))
+        .map(item => ({
+          period: item.period ?? '',
+          organization: item.organization ?? '',
+          role: item.role ?? ''
+        }))
     };
   }
 
-  execute(rawQuery) {
+  execute(rawQuery, animateRows = false) {
     const t0 = performance.now();
     const query = (rawQuery || '').trim().replace(/;+$/, '');
     const tables = this.getTables();
@@ -155,8 +224,10 @@ export class LiveSqlWorkbench {
           <tr>${selectedCols.map(c => `<th>${c}</th>`).join('')}</tr>
         </thead>
         <tbody>
-          ${rows.map(r => `
-            <tr>${selectedCols.map(c => `<td>${r[c]}</td>`).join('')}</tr>
+          ${rows.map((r, idx) => `
+            <tr class="${animateRows ? 'sql-row-enter' : ''}" style="${animateRows ? `animation-delay:${Math.min(idx * 28, 280)}ms;` : ''}">
+              ${selectedCols.map(c => `<td>${r[c] ?? '—'}</td>`).join('')}
+            </tr>
           `).join('')}
         </tbody>
       </table>
@@ -168,6 +239,6 @@ export class LiveSqlWorkbench {
       this.statusEl.textContent = '[QUERY_ABORTED]';
       this.statusEl.style.color = '#EF4444';
     }
-    this.tableWrap.innerHTML = `<div class="font-mono" style="padding:14px; font-size:11px; color:#FCA5A5;">${msg}</div>`;
+    this.tableWrap.innerHTML = `<div class="font-mono sql-row-enter" style="padding:14px; font-size:11px; color:#FCA5A5;">${msg}</div>`;
   }
 }
