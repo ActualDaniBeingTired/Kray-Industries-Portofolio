@@ -26,6 +26,14 @@ export class BootScreenController {
     this.fxEngine = this.overlay ? new BootFxEngine(this.overlay, this.audio) : null;
   }
 
+  _setBootLock(locked) {
+    if (typeof document === 'undefined') return;
+    document.documentElement.classList.toggle('kray-boot-open', Boolean(locked));
+    if (document.body) {
+      document.body.classList.toggle('kray-boot-open', Boolean(locked));
+    }
+  }
+
   applyFeatures(features) {
     this.features = { ...this.features, ...features };
 
@@ -121,7 +129,9 @@ export class BootScreenController {
   reopen() {
     if (!this.overlay) return;
     this.isDismissed = false;
+    this._setBootLock(true);
     this.overlay.classList.remove('is-hidden');
+    this.overlay.scrollTop = 0;
 
     if (this.progressBar) this.progressBar.style.width = '100%';
     if (this.logEl) {
@@ -152,6 +162,7 @@ export class BootScreenController {
   dismiss() {
     if (this.isDismissed || !this.overlay) return;
     this.isDismissed = true;
+    this._setBootLock(false);
     if (this._timer) {
       clearInterval(this._timer);
       this._timer = null;
@@ -182,6 +193,7 @@ export class BootScreenController {
 
   run() {
     if (!this.overlay) return;
+    this._setBootLock(true);
     if (this.fxEngine) {
       this.fxEngine.mount();
     }

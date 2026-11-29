@@ -760,3 +760,105 @@ html.kray-effects-disabled .kray-lively-bg-canvas {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(100%); }
 }
+
+/* ==========================================================================
+   MOBILE & SCROLL-LOCK FIX FOR LOADING SCREEN (BOOT OVERLAY)
+   ========================================================================== */
+html.kray-boot-open,
+body.kray-boot-open {
+  overflow: hidden !important;
+  height: 100% !important;
+  overscroll-behavior: none !important;
+}
+
+/* Prevent sliding/peeking at the underlying portfolio while loading screen is open */
+html.kray-boot-open .site-header,
+html.kray-boot-open .mobile-nav,
+html.kray-boot-open #top,
+html.kray-boot-open #krayPortfolioLivelyBg {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.boot-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100vh;
+  z-index: 100;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  background-color: var(--bg-primary);
+}
+
+@media (max-width: 767px) {
+  .boot-overlay {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: calc(64px + env(safe-area-inset-top, 0px)) 14px calc(32px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Keep the ship lane in the top scroll area so it never overlaps buttons on small screens */
+  .boot-aircraft-lane {
+    position: absolute !important;
+    top: 8px !important;
+    left: 0;
+    width: 100%;
+    z-index: 4;
+    pointer-events: none !important;
+  }
+
+  .boot-terminal {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 18px 16px !important;
+    margin: 0 auto;
+    box-shadow: 4px 4px 0 var(--border-strong);
+  }
+
+  .boot-terminal h2 {
+    font-size: 1.12rem !important;
+    line-height: 1.25;
+  }
+
+  .boot-advisory {
+    padding: 10px !important;
+    margin-top: 12px !important;
+  }
+
+  .boot-tick-row {
+    padding: 8px 9px !important;
+    gap: 8px !important;
+  }
+
+  .boot-tick-title {
+    font-size: 10.5px !important;
+  }
+
+  .boot-tick-desc {
+    font-size: 10px !important;
+    line-height: 1.35;
+  }
+
+  /* Make bottom terminal mount action row stack cleanly & stay 100% tappable */
+  .boot-terminal > div:last-child {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    margin-top: 14px !important;
+  }
+
+  .boot-terminal > div:last-child > button,
+  .boot-continue-btn {
+    width: 100% !important;
+    min-height: 44px !important;
+    justify-content: center !important;
+    font-size: 11px !important;
+  }
+}
