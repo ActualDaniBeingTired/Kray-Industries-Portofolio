@@ -795,23 +795,48 @@ html.kray-boot-open #krayPortfolioLivelyBg {
   background-color: var(--bg-primary);
 }
 
+/* ==========================================================================
+   OPERATOR ID CARD BORDER CONSISTENCY (LIGHT & DARK MODE)
+   ========================================================================== */
+.id-card-face {
+  border: 1.5px solid var(--border-strong) !important;
+  background-clip: padding-box;
+  box-shadow: 0 20px 40px -26px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .id-card-face,
+.id-card-back {
+  border-color: #353B45 !important;
+}
+
+.id-hero {
+  border-bottom: 3px solid var(--accent-orange) !important;
+}
+
+.id-portrait-caption {
+  border-top: 3px solid var(--accent-orange) !important;
+}
+
+/* ==========================================================================
+   MOBILE LAYOUT, BUTTON ALIGNMENT & LOADING SCREEN CLEANUP (<= 767px)
+   ========================================================================== */
 @media (max-width: 767px) {
+  /* Hide ONLY the loading screen ship & azimuth HUD on phones (keep portfolio pipeline ship burst!) */
+  .boot-overlay .boot-aircraft-lane,
+  .boot-overlay .boot-sonar-ping,
+  .boot-overlay .boot-aircraft-rig,
+  .boot-overlay .aircraft-afterburner,
+  .boot-cursor-hud {
+    display: none !important;
+    animation: none !important;
+  }
+
   .boot-overlay {
     display: flex !important;
     flex-direction: column;
     align-items: center !important;
     justify-content: flex-start !important;
-    padding: calc(64px + env(safe-area-inset-top, 0px)) 14px calc(32px + env(safe-area-inset-bottom, 0px)) !important;
-  }
-
-  /* Keep the ship lane in the top scroll area so it never overlaps buttons on small screens */
-  .boot-aircraft-lane {
-    position: absolute !important;
-    top: 8px !important;
-    left: 0;
-    width: 100%;
-    z-index: 4;
-    pointer-events: none !important;
+    padding: calc(20px + env(safe-area-inset-top, 0px)) 14px calc(32px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   .boot-terminal {
@@ -832,6 +857,21 @@ html.kray-boot-open #krayPortfolioLivelyBg {
     margin-top: 12px !important;
   }
 
+  .boot-advisory__top > div {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px !important;
+  }
+
+  .boot-advisory__top .boot-mini-btn,
+  .boot-advisory__top .boot-theme-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 8px 6px;
+    font-size: 10px;
+  }
+
   .boot-tick-row {
     padding: 8px 9px !important;
     gap: 8px !important;
@@ -846,7 +886,7 @@ html.kray-boot-open #krayPortfolioLivelyBg {
     line-height: 1.35;
   }
 
-  /* Make bottom terminal mount action row stack cleanly & stay 100% tappable */
+  /* Stack bottom terminal mount action row cleanly & make buttons full-width */
   .boot-terminal > div:last-child {
     flex-direction: column !important;
     align-items: stretch !important;
@@ -861,19 +901,133 @@ html.kray-boot-open #krayPortfolioLivelyBg {
     justify-content: center !important;
     font-size: 11px !important;
   }
-}
 
-@media (max-width: 767px) {
-  .boot-aircraft-lane,
-  .boot-sonar-ping,
-  .boot-aircraft-rig,
-  .aircraft-afterburner,
-  .boot-cursor-hud {
-    display: none !important;
-    animation: none !important;
+  /* 1. Header controls: balanced 2x2 grid instead of 3+1 orphan wrap */
+  .header-controls {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px !important;
+    width: 100%;
+  }
+  .header-controls .filter-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 38px;
   }
 
-  .boot-overlay {
-    padding-top: calc(20px + env(safe-area-inset-top, 0px)) !important;
+  /* 2. Hero dossier actions: full-width email copy on top, LinkedIn & GitHub 50/50 below */
+  .hero-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px !important;
+    width: 100%;
+  }
+  .hero-actions #copyEmailBtn {
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .hero-actions a.filter-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* 3. WebGL 3D viewport: keep Wireframe (W) button visible on mobile, hide only SLOT text */
+  .webgl-hud-bottom {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  .webgl-hud-bottom > span:first-child {
+    display: block !important;
+    max-width: calc(100% - 48px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .webgl-hud-bottom-right {
+    display: inline-flex !important;
+  }
+  .webgl-hud-bottom-right > span {
+    display: none !important;
+  }
+  .webgl-wire-pill {
+    width: 36px;
+    height: 36px;
+    font-size: 11px;
+  }
+
+  /* 4. Pipeline batch trace button: full width under section header */
+  #pipeline .section-header-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #simulateRunBtn {
+    width: 100%;
+    justify-content: center;
+    min-height: 42px;
+  }
+
+  /* 5. SQL Workbench preset chips: uniform 2x2 grid */
+  .sql-preset-bar {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px !important;
+  }
+  .sql-preset-chip {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    padding: 8px 6px;
+    font-size: 10px;
+  }
+
+  /* 6. Star Schema inspector action buttons: uniform full-width stack */
+  .star-inspector__actions {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .star-inspector__actions .star-btn {
+    width: 100%;
+    min-height: 40px;
+    justify-content: center;
+  }
+
+  /* 7. Deployments filter toolbar: ALL [09] full-width + 2x2 domain buttons */
+  #sqlFilterBar.filter-toolbar {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px !important;
+    width: 100%;
+  }
+  #sqlFilterBar .filter-btn[data-filter="ALL"] {
+    grid-column: 1 / -1;
+  }
+  #sqlFilterBar .filter-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* 8. Transmission footer submit buttons: stacked full-width */
+  #transmissionForm > div:last-child {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  #transmissionForm > div:last-child > button {
+    width: 100%;
+    justify-content: center;
+    min-height: 42px;
+  }
+
+  /* 9. Project cards & audit cards: consistent 1px border & padding on mobile */
+  .project-card,
+  #audit-log .surface-card {
+    padding: 18px !important;
+  }
+
+  .sql-table-wrap,
+  .star-inspector__table-wrap {
+    -webkit-overflow-scrolling: touch;
   }
 }
