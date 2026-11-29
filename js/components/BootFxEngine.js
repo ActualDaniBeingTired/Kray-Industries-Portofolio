@@ -45,18 +45,28 @@ export class BootFxEngine {
     this.overlay.appendChild(rightStream);
     this.rightStream = rightStream;
 
-    const cursorHud = document.createElement('div');
-    cursorHud.className = 'boot-cursor-hud';
-    cursorHud.setAttribute('aria-hidden', 'true');
-    cursorHud.textContent = 'TRK // X:0000 Y:0000';
-    this.overlay.appendChild(cursorHud);
-    this.cursorHud = cursorHud;
+    const isMobile = typeof window !== 'undefined' &&
+      window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+    this.isMobile = isMobile;
+
+    if (!isMobile) {
+      const cursorHud = document.createElement('div');
+      cursorHud.className = 'boot-cursor-hud';
+      cursorHud.setAttribute('aria-hidden', 'true');
+      cursorHud.textContent = 'TRK // X:0000 Y:0000';
+      this.overlay.appendChild(cursorHud);
+      this.cursorHud = cursorHud;
+    } else {
+      this.cursorHud = null;
+    }
 
     this._populateStreams();
     this._resize();
 
     window.addEventListener('resize', this._onResize);
-    this.overlay.addEventListener('mousemove', this._onMouseMove);
+    if (!isMobile) {
+      this.overlay.addEventListener('mousemove', this._onMouseMove);
+    }
 
     const titleEl = this.overlay.querySelector('h2');
     if (titleEl) {

@@ -862,3 +862,18 @@ html.kray-boot-open #krayPortfolioLivelyBg {
     font-size: 11px !important;
   }
 }
+
+@media (max-width: 767px) {
+  .boot-aircraft-lane,
+  .boot-sonar-ping,
+  .boot-aircraft-rig,
+  .aircraft-afterburner,
+  .boot-cursor-hud {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .boot-overlay {
+    padding-top: calc(20px + env(safe-area-inset-top, 0px)) !important;
+  }
+}
